@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ressources gratuites | Bibliothèque médicale | Salle de Garde</title>
+<meta name="description" content="Sélection de livres, cours et recommandations médicales gratuits, avec liens vers les documents originaux.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://salledegarde.online/bibliotheque/ressources/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ressources médicales gratuites | Salle de Garde">
+<meta property="og:description" content="Liens vers des livres, cours et recommandations médicales en libre accès.">
+<meta property="og:url" content="https://salledegarde.online/bibliotheque/ressources/">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .filtres { display: grid; gap: .6rem; grid-template-columns: 1fr; margin: 1rem 0 1.5rem; }
+  .filtres input, .filtres select { font: inherit; padding: .55rem .7rem; border: 1px solid var(--line, #d0d7de); border-radius: 6px; background: var(--surface, #fff); color: var(--fg, #111); width: 100%; box-sizing: border-box; }
+  @media (min-width: 640px) { .filtres { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+  .res-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .res-grid { grid-template-columns: 1fr 1fr; } }
+  .res { display: grid; grid-template-columns: 4.5rem 1fr; gap: .9rem; padding: 1rem; border: 1px solid var(--line, #d0d7de); border-radius: 8px; background: var(--surface, #fff); }
+  .cover { aspect-ratio: 3 / 4; border-radius: 4px; background: var(--accent, #0F766E); color: #fff; padding: .4rem; font-size: .68rem; line-height: 1.2; display: flex; flex-direction: column; justify-content: space-between; font-family: Georgia, 'Times New Roman', serif; }
+  .cover b { font-size: .8rem; letter-spacing: .02em; }
+  .res h3 { margin: 0 0 .25rem; font-size: 1rem; }
+  .res .auteur { margin: 0 0 .4rem; font-size: .85rem; color: var(--muted, #57606a); }
+  .res p { margin: .3rem 0; font-size: .92rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0; }
+  .tag { font-size: .75rem; padding: .15rem .45rem; border-radius: 4px; border: 1px solid var(--line, #d0d7de); }
+  .tag.acces-ok { border-color: #0F766E; color: #0F766E; }
+  .tag.acces-doute { border-color: #9a6700; color: #9a6700; }
+  .meta-res { font-size: .78rem; color: var(--muted, #57606a); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .vide { padding: 1rem; border: 1px dashed var(--line, #d0d7de); border-radius: 8px; }
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/"><svg viewBox="0 0 40 20" aria-hidden="true"><polyline points="0,11 9,11 12,4 16,17 20,2 24,11 40,11" fill="none" stroke="#0F766E" stroke-width="2.5"/></svg>Salle de Garde</a>
+  <nav class="nav" aria-label="Navigation principale"><a href="/">Accueil</a><a href="/bibliotheque/" aria-current="page">Bibliothèque</a><a href="/contact.html">Contact</a></nav>
+</div></header>
+
+<main class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/bibliotheque/">Bibliothèque</a> › Ressources gratuites</nav>
+
+<h1>Ressources médicales gratuites</h1>
+<p class="lead">Une sélection de livres, cours et recommandations en libre accès. Chaque entrée renvoie vers le document original : rien n'est copié ici. Les conditions de réutilisation sont indiquées pour chaque ressource.</p>
+
+<p class="avertissement">Les liens sont en cours de contrôle. Une ressource signalée « à contrôler » peut avoir changé d'adresse ou de conditions d'accès. Les recommandations citées doivent être vérifiées dans leur version la plus récente.</p>
+
+<form class="filtres" role="search" onsubmit="return false">
+  <label class="sr-only" for="q">Rechercher par titre, auteur ou mot-clé</label>
+  <input id="q" type="search" placeholder="Rechercher par titre, auteur ou mot-clé" autocomplete="off">
+  <label class="sr-only" for="f-spec">Spécialité</label>
+  <select id="f-spec"><option value="">Toutes les spécialités</option></select>
+  <label class="sr-only" for="f-type">Type de ressource</label>
+  <select id="f-type"><option value="">Tous les types</option><option value="livre">Livres</option><option value="cours">Cours</option><option value="guide">Guides</option><option value="recommandation">Recommandations</option></select>
+  <label class="sr-only" for="f-acces">Accès</label>
+  <select id="f-acces"><option value="">Tous les accès</option><option value="lecture_gratuite">Lecture gratuite</option><option value="telechargement_gratuit">Téléchargement gratuit</option><option value="gratuit_avec_compte">Gratuit avec compte</option><option value="a_confirmer">Accès à confirmer</option></select>
+</form>
+
+<p id="compte" class="meta-res" aria-live="polite"></p>
+
+<section aria-labelledby="fr">
+<h2 id="fr">En français</h2>
+<div id="liste-fr" class="res-grid"></div>
+</section>
+
+<section aria-labelledby="en">
+<h2 id="en">En anglais</h2>
+<p class="meta-res">Ces ressources ne sont pas disponibles en français à notre connaissance.</p>
+<div id="liste-en" class="res-grid"></div>
+</section>
+
+<section aria-labelledby="methode">
+<h2 id="methode">Comment nous sélectionnons</h2>
+<p>Nous privilégions les sources officielles (OMS, sociétés savantes, universités) et les documents dont la licence ou les conditions d'accès sont clairement indiquées. Une ressource n'est pas présentée comme disponible en français si seule une version anglaise existe. Un accès gratuit ne signifie pas une autorisation de republier : les conditions sont indiquées à côté de chaque entrée.</p>
+<p>Si un lien ne fonctionne plus, signalez-le via la <a href="/contact.html">page de contact</a>.</p>
+</section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <p>Salle de Garde · <a href="/bibliotheque/">Bibliothèque</a> · <a href="/politique-confidentialite.html">Confidentialité</a> · <a href="/contact.html">Contact</a></p>
+</div></footer>
+
+<script>
+(function () {
+  var ACCES = {
+    lecture_gratuite: 'Lecture gratuite',
+    telechargement_gratuit: 'Téléchargement gratuit',
+    gratuit_avec_compte: 'Gratuit avec compte',
+    a_confirmer: 'Accès à confirmer'
+  };
+  var SPEC = {
+    anatomie: 'Anatomie', physiologie: 'Physiologie', semiologie: 'Sémiologie médicale',
+    'medecine-interne': 'Médecine interne', cardiologie: 'Cardiologie', nephrologie: 'Néphrologie',
+    pediatrie: 'Pédiatrie', 'gyneco-obstetrique': 'Gynéco-obstétrique', chirurgie: 'Chirurgie',
+    urgences: 'Urgences médicales', infectiologie: 'Infectiologie', 'sante-publique': 'Santé publique',
+    pharmacologie: 'Pharmacologie'
+  };
+  var TYPE = { livre: 'Livre', cours: 'Cours', guide: 'Guide', recommandation: 'Recommandation' };
+
+  var data = [];
+  var el = function (tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  };
+
+  function correspond(r, q, spec, type, acces) {
+    if (spec && r.specialites.indexOf(spec) === -1) return false;
+    if (type && r.type !== type) return false;
+    if (acces && r.acces !== acces) return false;
+    if (!q) return true;
+    var texte = [r.titre, r.auteur, r.description, r.note].join(' ').toLowerCase();
+    return q.split(/\s+/).every(function (mot) { return texte.indexOf(mot) !== -1; });
+  }
+
+  function carte(r) {
+    var art = el('article', 'res');
+    var couv = el('div', 'cover');
+    couv.setAttribute('aria-hidden', 'true');
+    couv.appendChild(el('span', '', TYPE[r.type] || r.type));
+    couv.appendChild(el('b', '', (r.specialites[0] ? SPEC[r.specialites[0]] : '') || ''));
+    art.appendChild(couv);
+
+    var corps = el('div');
+    corps.appendChild(el('h3', '', r.titre));
+    corps.appendChild(el('p', 'auteur', r.auteur));
+    corps.appendChild(el('p', '', r.description));
+
+    var tags = el('div', 'tags');
+    r.specialites.forEach(function (s) { tags.appendChild(el('span', 'tag', SPEC[s] || s)); });
+    tags.appendChild(el('span', 'tag', TYPE[r.type] || r.type));
+    tags.appendChild(el('span', 'tag ' + (r.acces === 'a_confirmer' ? 'acces-doute' : 'acces-ok'), ACCES[r.acces] || r.acces));
+    corps.appendChild(tags);
+
+    if (r.licence) corps.appendChild(el('p', 'meta-res', 'Conditions : ' + r.licence));
+    if (r.note) corps.appendChild(el('p', 'meta-res', r.note));
+    corps.appendChild(el('p', 'meta-res', r.verifie_le ? 'Dernière vérification technique : ' + r.verifie_le : 'Vérification technique : non effectuée'));
+
+    var lien = el('a', '', 'Ouvrir la ressource originale');
+    lien.href = r.lien;
+    lien.target = '_blank';
+    lien.rel = 'noopener noreferrer';
+    corps.appendChild(lien);
+
+    art.appendChild(corps);
+    return art;
+  }
+
+  function rendre() {
+    var q = document.getElementById('q').value.trim().toLowerCase();
+    var spec = document.getElementById('f-spec').value;
+    var type = document.getElementById('f-type').value;
+    var acces = document.getElementById('f-acces').value;
+    var lf = document.getElementById('liste-fr');
+    var le = document.getElementById('liste-en');
+    lf.textContent = ''; le.textContent = '';
+    var fr = 0, en = 0;
+    data.forEach(function (r) {
+      if (!correspond(r, q, spec, type, acces)) return;
+      if (r.langue === 'en') { le.appendChild(carte(r)); en++; }
+      else { lf.appendChild(carte(r)); fr++; }
+    });
+    if (fr === 0) lf.appendChild(el('p', 'vide', 'Aucune ressource française ne correspond à ces critères.'));
+    if (en === 0) le.appendChild(el('p', 'vide', 'Aucune ressource anglaise ne correspond à ces critères.'));
+    document.getElementById('compte').textContent = (fr + en) + ' ressource(s) affichée(s)';
+  }
+
+  function remplirSpecialites() {
+    var select = document.getElementById('f-spec');
+    Object.keys(SPEC).forEach(function (k) {
+      var o = el('option', '', SPEC[k]);
+      o.value = k;
+      select.appendChild(o);
+    });
+  }
+
+  remplirSpecialites();
+  ['q', 'f-spec', 'f-type', 'f-acces'].forEach(function (id) {
+    var n = document.getElementById(id);
+    n.addEventListener(id === 'q' ? 'input' : 'change', rendre);
+  });
+
+  fetch('/bibliotheque/ressources.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (json) { data = json.ressources || []; rendre(); })
+    .catch(function () {
+      document.getElementById('compte').textContent = 'Le catalogue n\'a pas pu être chargé. Réessayez plus tard.';
+    });
+})();
+</script>
+</body>
+</html>
