@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "mise_a_jour": "2026-12-09",
   "avertissement": "Catalogue de liens vers les documents originaux. Aucun contenu n'est copié. Chaque entrée a été vérifiée depuis sa page officielle (titre, éditeur, accès) à la date indiquée. Les publications anciennes sont signalées. Les recommandations évoluent : vérifiez la version la plus récente avant usage.",
   "legende_acces": {
@@ -220,6 +220,166 @@
       "licence": "Creative Commons Attribution - Pas d'utilisation commerciale 4.0 International (CC BY-NC 4.0)",
       "alerte": "Publication de 2018 (mise à jour de 2021) : vérifiez les recommandations nationales et de l'OMS en vigueur.",
       "note": "Ressource liée sans reproduction. Respecter la licence : attribution et usage non commercial.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie"
+    },
+    {
+      "id": "ulg-carnet-pediatrie-afrique-2013",
+      "titre": "Carnet de pédiatrie en Afrique : mon stage en pédiatrie",
+      "auteur": "Oreste Battisti, Université de Liège (ORBi)",
+      "specialites": [
+        "pediatrie"
+      ],
+      "langue": "fr",
+      "type": "cours",
+      "description": "Cours synthétique pour un stage de pédiatrie-néonatologie dans un pays d'Afrique, rédigé par le Département des sciences cliniques de l'Université de Liège. Publication de juin 2013.",
+      "lien": "https://orbi.uliege.be/handle/2268/151139",
+      "acces": "telechargement_gratuit",
+      "acces_detail": "Fichier PDF proposé en téléchargement direct sur le dépôt institutionnel ORBi ; aucune mention de frais.",
+      "licence": "Conditions de réutilisation non précisées sur la page (« All documents in ORBi are protected by a user license »)",
+      "alerte": "Publication de 2013 : contenu ancien, à recouper avec les recommandations pédiatriques actuelles.",
+      "note": "Lien uniquement vers la notice ORBi, sans copie du fichier.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie"
+    },
+    {
+      "id": "msf-guide-clinique-therapeutique-2024",
+      "titre": "Guide clinique et thérapeutique",
+      "auteur": "Médecins Sans Frontières",
+      "specialites": [
+        "medecine-interne",
+        "pediatrie",
+        "infectiologie"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Guide pratique pour le diagnostic et le traitement en dispensaire et hôpital de premier niveau, destiné aux prescripteurs. Édition de décembre 2024 (ISBN 978-2-37585-279-8).",
+      "lien": "https://medicalguidelines.msf.org/sites/default/files/pdf/guideline-170-fr.pdf",
+      "acces": "consultation_gratuite",
+      "acces_detail": "Consultation publique sur le site officiel des guides MSF, sans connexion ; aucune mention de frais.",
+      "licence": "Tous droits de reproduction, de traduction et d'adaptation réservés (MSF) : lien uniquement",
+      "alerte": "",
+      "note": "Le PDF n'est pas hébergé sur Salle de Garde.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie"
+    },
+    {
+      "id": "msf-medicaments-essentiels-2022",
+      "titre": "Médicaments essentiels : guide pratique d'utilisation",
+      "auteur": "Médecins Sans Frontières",
+      "specialites": [
+        "pharmacologie"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Guide pratique d'utilisation des médicaments essentiels à l'usage des médecins, pharmaciens, infirmiers et auxiliaires de santé. Édition de décembre 2022 ; le fichier consulté porte une date d'export de janvier 2026.",
+      "lien": "https://medicalguidelines.msf.org/sites/default/files/pdf/guideline-339-fr.pdf",
+      "acces": "consultation_gratuite",
+      "acces_detail": "Consultation publique sur le site officiel des guides MSF, sans connexion ; aucune mention de frais.",
+      "licence": "Tous droits de reproduction, de traduction et d'adaptation réservés (MSF) : lien uniquement",
+      "alerte": "Vérifiez les posologies auprès des notices fabricants et de la liste OMS en vigueur.",
+      "note": "Le PDF n'est pas hébergé sur Salle de Garde.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie"
+    },
+    {
+      "id": "msf-soins-obstetricaux-neonatals-essentiels-2019",
+      "titre": "Soins obstétricaux et néonatals essentiels : guide pratique",
+      "auteur": "Médecins Sans Frontières",
+      "specialites": [
+        "gyneco-obstetrique",
+        "pediatrie"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Guide pratique à l'usage des sages-femmes, médecins obstétriciens et personnels confrontés aux urgences obstétricales, avec distinction des structures SONUB et SONUC. Édition 2019.",
+      "lien": "https://medicalguidelines.msf.org/sites/default/files/pdf/guideline-449-fr.pdf",
+      "acces": "consultation_gratuite",
+      "acces_detail": "Consultation publique sur le site officiel des guides MSF, sans connexion ; aucune mention de frais.",
+      "licence": "Tous droits de reproduction, de traduction et d'adaptation réservés (MSF) : lien uniquement",
+      "alerte": "Édition de 2019 : vérifiez les protocoles nationaux en vigueur.",
+      "note": "Le PDF n'est pas hébergé sur Salle de Garde.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie"
+    },
+    {
+      "id": "cicr-hopitaux-blesses-de-guerre-2003",
+      "titre": "Les hôpitaux pour blessés de guerre : guide pratique pour la mise en place et le fonctionnement d'un hôpital chirurgical",
+      "auteur": "Comité international de la Croix-Rouge (CICR)",
+      "specialites": [
+        "chirurgie",
+        "urgences"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Guide pratique d'organisation d'un hôpital chirurgical en zone de conflit armé : fonctionnement du bloc, soins postopératoires, unité de soins intensifs, traumatismes des membres. Édition d'avril 2003.",
+      "lien": "https://www.icrc.org/fre/assets/files/other/icrc_001_0714.pdf",
+      "acces": "telechargement_gratuit",
+      "acces_detail": "Document PDF en téléchargement direct sur le site officiel du CICR ; aucune mention de frais.",
+      "licence": "Aucune condition de reproduction indiquée dans le document",
+      "alerte": "Publication de 2003 : document ancien, à recouper avec les pratiques actuelles de chirurgie de guerre.",
+      "note": "Lien uniquement vers le PDF officiel du CICR.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie"
+    },
+    {
+      "id": "oms-prise-en-charge-enfant-infection-grave-2000",
+      "titre": "Prise en charge de l'enfant atteint d'infection grave ou de malnutrition sévère : directives de soins pour les centres de transfert de premier niveau",
+      "auteur": "Organisation mondiale de la Santé et UNICEF",
+      "specialites": [
+        "pediatrie",
+        "urgences"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Processus de prise en charge par étapes des enfants malades à leur arrivée à l'hôpital, avec triage et évaluation orientée. Publication de 2000 ; copyright OMS 2002.",
+      "lien": "https://www.who.int/fr/publications/i/item/WHO-FCH-CAH-00.1",
+      "acces": "telechargement_gratuit",
+      "acces_detail": "Bouton de téléchargement direct sur la page officielle de l'OMS (2,2 Mo) ; aucune mention de prix ni d'achat.",
+      "licence": "Tous droits réservés (OMS, 2002)",
+      "alerte": "Publication de 2000 : document ancien, remplacé en partie par les recommandations ETAT et les manuels de l'OMS plus récents.",
+      "note": "Lien uniquement vers la page OMS.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie"
+    },
+    {
+      "id": "oms-etat-enfant-gravement-malade-2016",
+      "titre": "Paediatric emergency triage, assessment and treatment: care of critically-ill children (Updated guideline)",
+      "auteur": "Organisation mondiale de la Santé",
+      "specialites": [
+        "pediatrie",
+        "urgences"
+      ],
+      "langue": "en",
+      "type": "recommandation",
+      "description": "Recommandations de l'OMS pour le triage, l'évaluation et le traitement d'urgence des enfants gravement malades admis à l'hôpital (ETAT). Édition de 2016, consultable sur NCBI Bookshelf.",
+      "lien": "https://ncbi.nlm.nih.gov/books/NBK350528",
+      "acces": "consultation_gratuite",
+      "acces_detail": "Texte intégral consultable gratuitement sur NCBI Bookshelf, sans connexion.",
+      "licence": "Droits de l'OMS ; conditions de réutilisation non précisées sur la page consultée",
+      "alerte": "Recommandation de 2016 : complète les modules ETAT de 2005 ; vérifiez les mises à jour de l'OMS.",
+      "note": "Lien vers la version NCBI de la publication OMS.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie"
+    },
+    {
+      "id": "oms-surgical-care-district-hospital-2003",
+      "titre": "Surgical care at the district hospital",
+      "auteur": "Organisation mondiale de la Santé",
+      "specialites": [
+        "chirurgie",
+        "anesthesie",
+        "pediatrie"
+      ],
+      "langue": "en",
+      "type": "guide",
+      "description": "Manuel pratique de chirurgie en hôpital de district pour les structures à ressources limitées, avec des chapitres sur l'anesthésie et la chirurgie pédiatrique. Publication de 2003.",
+      "lien": "https://www.who.int/publications/i/item/9241545755",
+      "acces": "telechargement_gratuit",
+      "acces_detail": "Bouton « Download (6.6 MB) » sur la page officielle de l'OMS, renvoyant vers IRIS ; aucune mention de prix ni d'achat.",
+      "licence": "Tous droits réservés (OMS, 2003) : lien uniquement",
+      "alerte": "Publication de 2003 : document ancien, à recouper avec les recommandations chirurgicales actuelles de l'OMS.",
+      "note": "Lien uniquement vers la page OMS. La version française n'a pas été trouvée sur un site officiel.",
       "verifie_le": "2026-12-09",
       "statut": "verifie"
     }
