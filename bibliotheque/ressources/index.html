@@ -32,6 +32,7 @@
   .tag.acces-doute { border-color: #9a6700; color: #9a6700; }
   .meta-res { font-size: .78rem; color: var(--muted, #57606a); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .alerte { font-size: .85rem; color: #9a3412; border-left: 3px solid #9a3412; padding: .3rem .5rem; margin: .4rem 0; }
   .vide { padding: 1rem; border: 1px dashed var(--line, #d0d7de); border-radius: 8px; }
 </style>
 </head>
@@ -57,7 +58,7 @@
   <label class="sr-only" for="f-type">Type de ressource</label>
   <select id="f-type"><option value="">Tous les types</option><option value="livre">Livres</option><option value="cours">Cours</option><option value="guide">Guides</option><option value="recommandation">Recommandations</option></select>
   <label class="sr-only" for="f-acces">Accès</label>
-  <select id="f-acces"><option value="">Tous les accès</option><option value="lecture_gratuite">Lecture gratuite</option><option value="telechargement_gratuit">Téléchargement gratuit</option><option value="gratuit_avec_compte">Gratuit avec compte</option><option value="a_confirmer">Accès à confirmer</option></select>
+  <select id="f-acces"><option value="">Tous les accès</option><option value="consultation_gratuite">Consultation gratuite</option><option value="telechargement_gratuit">Téléchargement gratuit</option><option value="gratuit_avec_compte">Gratuit après compte</option><option value="conditions">Soumis à conditions</option></select>
 </form>
 
 <p id="compte" class="meta-res" aria-live="polite"></p>
@@ -87,9 +88,10 @@
 <script>
 (function () {
   var ACCES = {
-    lecture_gratuite: 'Lecture gratuite',
+    consultation_gratuite: 'Consultation gratuite',
     telechargement_gratuit: 'Téléchargement gratuit',
-    gratuit_avec_compte: 'Gratuit avec compte',
+    gratuit_avec_compte: 'Gratuit après création de compte',
+    conditions: 'Soumis à conditions',
     a_confirmer: 'Accès à confirmer'
   };
   var SPEC = {
@@ -134,10 +136,12 @@
     var tags = el('div', 'tags');
     r.specialites.forEach(function (s) { tags.appendChild(el('span', 'tag', SPEC[s] || s)); });
     tags.appendChild(el('span', 'tag', TYPE[r.type] || r.type));
-    tags.appendChild(el('span', 'tag ' + (r.acces === 'a_confirmer' ? 'acces-doute' : 'acces-ok'), ACCES[r.acces] || r.acces));
+    tags.appendChild(el('span', 'tag ' + (r.acces === 'a_confirmer' || r.acces === 'conditions' ? 'acces-doute' : 'acces-ok'), ACCES[r.acces] || r.acces));
     corps.appendChild(tags);
 
-    if (r.licence) corps.appendChild(el('p', 'meta-res', 'Conditions : ' + r.licence));
+    if (r.alerte) corps.appendChild(el('p', 'alerte', r.alerte));
+    if (r.acces_detail) corps.appendChild(el('p', 'meta-res', r.acces_detail));
+    if (r.licence) corps.appendChild(el('p', 'meta-res', 'Conditions de réutilisation : ' + r.licence));
     if (r.note) corps.appendChild(el('p', 'meta-res', r.note));
     corps.appendChild(el('p', 'meta-res', 'Dernière vérification : ' + r.verifie_le));
 
