@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://salledegarde.online/</loc></url>
+  <url><loc>https://salledegarde.online/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://salledegarde.online/bibliotheque/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://salledegarde.online/a-propos.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://salledegarde.online/contact.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://salledegarde.online/conditions-utilisation.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://salledegarde.online/politique-confidentialite.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://salledegarde.online/bibliotheque/medecine-interne/fievre-zone-endemie.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://salledegarde.online/bibliotheque/pediatrie/deshydratation-enfant.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://salledegarde.online/bibliotheque/gyneco-obstetrique/hemorragie-post-partum.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://salledegarde.online/bibliotheque/chirurgie-urgences/douleur-abdominale-aigue.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://salledegarde.online/bibliotheque/cardiologie/insuffisance-cardiaque-aigue.html</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>

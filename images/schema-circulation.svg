@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-labelledby="sch-t sch-d">
+  <title id="sch-t">Schéma de la circulation sanguine : circulation pulmonaire et circulation systémique</title>
+  <desc id="sch-d">Le sang revient des organes par les veines caves dans l'oreillette droite, passe dans le ventricule droit, puis dans les poumons par l'artère pulmonaire. Il revient des poumons par les veines pulmonaires dans l'oreillette gauche, passe dans le ventricule gauche, puis part dans l'aorte vers les organes.</desc>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5A7176"/>
+    </marker>
+  </defs>
+  <style>
+    .cadre { fill: #FFFFFF; stroke: #0F766E; stroke-width: 2; }
+    .poumon { fill: #E0F2FE; stroke: #2563EB; stroke-width: 2; }
+    .organe { fill: #FEF3C7; stroke: #B45309; stroke-width: 2; }
+    .lbl { font-family: Arial, Helvetica, sans-serif; font-size: 14px; fill: #0E1E22; font-weight: 600; }
+    .petit { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #5A7176; }
+    .centre { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #0E1E22; }
+    .veine { stroke: #2563EB; stroke-width: 3; fill: none; marker-end: url(#fleche); }
+    .artere { stroke: #DC2626; stroke-width: 3; fill: none; marker-end: url(#fleche); }
+  </style>
+  <rect width="720" height="400" fill="#F6F8F9"/>
+
+  <!-- Chambres cardiaques -->
+  <rect class="cadre" x="90" y="62" width="150" height="56" rx="8"/>
+  <text class="lbl" x="165" y="86" text-anchor="middle">Oreillette droite</text>
+  <text class="petit" x="165" y="104" text-anchor="middle">sang désoxygéné</text>
+
+  <rect class="cadre" x="90" y="282" width="150" height="56" rx="8"/>
+  <text class="lbl" x="165" y="306" text-anchor="middle">Ventricule droit</text>
+
+  <rect class="cadre" x="480" y="62" width="150" height="56" rx="8"/>
+  <text class="lbl" x="555" y="86" text-anchor="middle">Ventricule gauche</text>
+  <text class="petit" x="555" y="104" text-anchor="middle">sang oxygéné</text>
+
+  <rect class="cadre" x="480" y="282" width="150" height="56" rx="8"/>
+  <text class="lbl" x="555" y="306" text-anchor="middle">Oreillette gauche</text>
+
+  <!-- Poumons et organes -->
+  <rect class="poumon" x="285" y="322" width="150" height="56" rx="8"/>
+  <text class="lbl" x="360" y="346" text-anchor="middle">Poumons</text>
+  <text class="petit" x="360" y="364" text-anchor="middle">circulation pulmonaire</text>
+
+  <rect class="organe" x="285" y="22" width="150" height="56" rx="8"/>
+  <text class="lbl" x="360" y="46" text-anchor="middle">Organes</text>
+  <text class="petit" x="360" y="64" text-anchor="middle">circulation systémique</text>
+
+  <!-- Flux -->
+  <path class="veine" d="M165 118 L165 280"/>
+  <path class="veine" d="M555 280 L555 118"/>
+  <path class="veine" d="M285 46 L240 80"/>
+  <path class="artere" d="M240 322 L285 340"/>
+  <path class="veine" d="M435 340 L480 318"/>
+  <path class="artere" d="M480 80 L435 50"/>
+
+  <!-- Légendes des flux -->
+  <text class="petit" x="176" y="206">remplissage</text>
+  <text class="petit" x="566" y="206">remplissage</text>
+  <text class="petit" x="200" y="50">veines caves</text>
+  <text class="petit" x="452" y="30">aorte</text>
+  <text class="petit" x="236" y="300">artère pulm.</text>
+  <text class="petit" x="438" y="312">veines pulm.</text>
+
+  <!-- Repères cliniques (insuffisance cardiaque) -->
+  <text class="centre" x="360" y="170" text-anchor="middle">Insuffisance gauche : congestion</text>
+  <text class="centre" x="360" y="186" text-anchor="middle">pulmonaire (dyspnée, crépitants)</text>
+  <text class="centre" x="360" y="222" text-anchor="middle">Insuffisance droite : congestion</text>
+  <text class="centre" x="360" y="238" text-anchor="middle">systémique (œdème, turgescence</text>
+  <text class="centre" x="360" y="254" text-anchor="middle">jugulaire)</text>
+</svg>

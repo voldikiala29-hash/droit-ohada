@@ -539,7 +539,7 @@ a.btn{ text-decoration:none; }
         <svg class="ecg" viewBox="0 0 40 20" aria-hidden="true"><polyline points="0,11 9,11 12,4 16,17 20,2 24,11 40,11"/></svg>
         <span>Salle de Garde</span>
       </div>
-      <div class="ld-links"><a href="#features">Fonctionnalités</a><a href="#how">Comment ça marche</a></div>
+      <div class="ld-links"><a href="#features">Fonctionnalités</a><a href="#how">Comment ça marche</a><a href="/bibliotheque/">Bibliothèque</a></div>
       <button class="btn" type="button" onclick="showAuth()">Se connecter</button>
     </div>
   </header>
@@ -612,6 +612,22 @@ a.btn{ text-decoration:none; }
     </div>
   </section>
 
+  <section class="ld-sec" id="bibliotheque">
+    <div class="ld-wrap">
+      <p class="ld-eyebrow">Bibliothèque médicale</p>
+      <h2 class="ld-h2">Apprendre avant de t'entraîner</h2>
+      <p class="ld-sub">Des articles de formation, classés par spécialité, avec références, dates de mise à jour et démarche structurée.</p>
+      <div class="ld-grid3">
+        <article class="ld-card"><h3><a href="/bibliotheque/medecine-interne/fievre-zone-endemie.html" style="color:inherit;text-decoration:none">Fièvre en zone d'endémie palustre</a></h3><p>Médecine interne : signes de gravité, interrogatoire, premiers examens.</p></article>
+        <article class="ld-card"><h3><a href="/bibliotheque/pediatrie/deshydratation-enfant.html" style="color:inherit;text-decoration:none">Déshydratation chez l'enfant</a></h3><p>Pédiatrie : signes cliniques et plans A, B et C de l'OMS.</p></article>
+        <article class="ld-card"><h3><a href="/bibliotheque/gyneco-obstetrique/hemorragie-post-partum.html" style="color:inherit;text-decoration:none">Hémorragie du post-partum</a></h3><p>Gynéco-obstétrique : causes, prévention et prise en charge initiale.</p></article>
+        <article class="ld-card"><h3><a href="/bibliotheque/chirurgie-urgences/douleur-abdominale-aigue.html" style="color:inherit;text-decoration:none">Douleur abdominale aiguë</a></h3><p>Chirurgie et urgences : signes d'alarme et démarche diagnostique.</p></article>
+        <article class="ld-card"><h3><a href="/bibliotheque/cardiologie/insuffisance-cardiaque-aigue.html" style="color:inherit;text-decoration:none">Insuffisance cardiaque aiguë</a></h3><p>Cardiologie : reconnaître la congestion et ses causes.</p></article>
+      </div>
+      <p style="margin-top:18px"><a href="/bibliotheque/" style="color:var(--accent)">Voir toute la bibliothèque →</a></p>
+    </div>
+  </section>
+
   <section class="ld-final">
     <div class="ld-wrap">
       <h2 class="ld-h2">Prêt pour ta première garde ?</h2>
@@ -619,7 +635,7 @@ a.btn{ text-decoration:none; }
       <button class="btn" type="button" onclick="showAuth()">Commencer maintenant →</button>
     </div>
   </section>
-  <footer class="ld-foot"><div class="ld-wrap">Salle de Garde • Fait pour les étudiants en médecine francophones • 2026 • <a href="a-propos.html" style="color:inherit">À propos</a> • <a href="contact.html" style="color:inherit">Contact</a> • <a href="politique-confidentialite.html" style="color:inherit">Confidentialité</a> • <a href="conditions-utilisation.html" style="color:inherit">Conditions d'utilisation</a></div></footer>
+  <footer class="ld-foot"><div class="ld-wrap">Salle de Garde • Fait pour les étudiants en médecine francophones • 2026 • <a href="/bibliotheque/" style="color:inherit;text-decoration:none">Bibliothèque</a> • <a href="a-propos.html" style="color:inherit;text-decoration:none">À propos</a> • <a href="contact.html" style="color:inherit;text-decoration:none">Contact</a> • <a href="politique-confidentialite.html" style="color:inherit;text-decoration:none">Confidentialité</a> • <a href="conditions-utilisation.html" style="color:inherit;text-decoration:none">Conditions d'utilisation</a></div></footer>
 </div>
 
 <!-- 🔒 Message d'email non vérifié -->
@@ -2509,5 +2525,6 @@ showLanding();
   if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
 })();
 </script>
+<script src="/assets/consent.js" defer></script>
 </body>
 </html>
