@@ -47,7 +47,7 @@
 <h1>Ressources médicales gratuites</h1>
 <p class="lead">Une sélection de livres, cours et recommandations en libre accès. Chaque entrée renvoie vers le document original : rien n'est copié ici. Les conditions de réutilisation sont indiquées pour chaque ressource.</p>
 
-<p class="avertissement">Les liens sont en cours de contrôle. Une ressource signalée « à contrôler » peut avoir changé d'adresse ou de conditions d'accès. Les recommandations citées doivent être vérifiées dans leur version la plus récente.</p>
+<p class="avertissement">Chaque ressource affichée a été vérifiée à la date indiquée, depuis la page officielle de son éditeur. Les recommandations peuvent évoluer : vérifiez toujours la version la plus récente avant usage.</p>
 
 <form class="filtres" role="search" onsubmit="return false">
   <label class="sr-only" for="q">Rechercher par titre, auteur ou mot-clé</label>
@@ -139,7 +139,7 @@
 
     if (r.licence) corps.appendChild(el('p', 'meta-res', 'Conditions : ' + r.licence));
     if (r.note) corps.appendChild(el('p', 'meta-res', r.note));
-    corps.appendChild(el('p', 'meta-res', r.verifie_le ? 'Dernière vérification technique : ' + r.verifie_le : 'Vérification technique : non effectuée'));
+    corps.appendChild(el('p', 'meta-res', 'Dernière vérification : ' + r.verifie_le));
 
     var lien = el('a', '', 'Ouvrir la ressource originale');
     lien.href = r.lien;
@@ -165,8 +165,7 @@
       if (r.langue === 'en') { le.appendChild(carte(r)); en++; }
       else { lf.appendChild(carte(r)); fr++; }
     });
-    if (fr === 0) lf.appendChild(el('p', 'vide', 'Aucune ressource française ne correspond à ces critères.'));
-    if (en === 0) le.appendChild(el('p', 'vide', 'Aucune ressource anglaise ne correspond à ces critères.'));
+    if (fr === 0) lf.appendChild(el('p', 'vide', 'Aucune ressource française ne correspond à ces critères.'));    if (en === 0) le.appendChild(el('p', 'vide', 'Aucune ressource anglaise ne correspond à ces critères.'));
     document.getElementById('compte').textContent = (fr + en) + ' ressource(s) affichée(s)';
   }
 

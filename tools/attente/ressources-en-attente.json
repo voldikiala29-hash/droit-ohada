@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "mise_a_jour": "2026-12-09",
+  "avertissement": "Ressources retirées temporairement du catalogue public. Elles ne sont pas affichées par la page. Elles seront réintégrées uniquement après vérification de la gratuité ou du titre.",
+  "ressources": [
+    {
+      "id": "oms-tuberculose-m5-enfants",
+      "titre": "Lignes directrices unifiées de l'OMS sur la tuberculose : module 5, prise en charge de la tuberculose chez les enfants et les adolescents",
+      "auteur": "Organisation mondiale de la Santé",
+      "specialites": ["infectiologie", "pediatrie"],
+      "langue": "fr",
+      "lien": "https://www.who.int/europe/fr/publications/i/item/9789240046764",
+      "motif_retrait": "Titre et éditeur confirmés. Gratuité du téléchargement non indiquée sur la page ; langue du document non précisée ; licence CC BY-NC-SA 3.0 IGO (ne bloque pas le lien).",
+      "verifie_le": "2026-12-09"
+    },
+    {
+      "id": "oms-paludisme-lignes-directrices",
+      "titre": "Lignes directrices de l'OMS sur le paludisme",
+      "auteur": "Organisation mondiale de la Santé",
+      "specialites": ["infectiologie", "sante-publique"],
+      "langue": "fr",
+      "lien": "https://www.who.int/fr/publications-detail/guidelines-for-malaria",
+      "motif_retrait": "Titre et éditeur confirmés. La page est en français, mais la langue du document téléchargeable n'est pas précisée (version datée de la publication anglaise du 16 octobre 2023). Gratuité non indiquée.",
+      "verifie_le": "2026-12-09"
+    },
+    {
+      "id": "oms-hemorragie-post-partum-2012",
+      "titre": "Recommandations de l'OMS pour la prévention et le traitement de l'hémorragie du post-partum",
+      "auteur": "Organisation mondiale de la Santé",
+      "specialites": ["gyneco-obstetrique"],
+      "langue": "fr",
+      "lien": "https://www.who.int/fr/publications-detail/9789241548502",
+      "motif_retrait": "Titre exact et langue confirmés. Gratuité non indiquée ; la page ne mentionne que « Tous droits réservés ». Édition de 2012.",
+      "verifie_le": "2026-12-09"
+    },
+    {
+      "id": "oms-infection-grave-malnutrition-enfant",
+      "titre": "Prise en charge de l'enfant atteint d'infection grave ou de malnutrition sévère",
+      "auteur": "Organisation mondiale de la Santé / UNICEF",
+      "specialites": ["pediatrie"],
+      "langue": "fr",
+      "lien": "https://www.who.int/fr/publications/i/item/WHO-FCH-CAH-00.1",
+      "motif_retrait": "Titre et langue confirmés. Gratuité non confirmée ; la page indique « Tous droits réservés » et une date de publication ancienne (2000 selon la page).",
+      "verifie_le": "2026-12-09"
+    },
+    {
+      "id": "oms-guide-poche-soins-primaires-enfants",
+      "titre": "Guide de poche sur les soins de santé primaires pour les enfants et les adolescents",
+      "auteur": "Organisation mondiale de la Santé, Bureau régional de l'Europe",
+      "specialites": ["pediatrie"],
+      "langue": "fr",
+      "lien": "https://www.who.int/europe/fr/publications/i/item/9789289057622",
+      "motif_retrait": "Titre et langue confirmés. Gratuité du téléchargement non indiquée sur la page ; licence CC BY-NC-SA 3.0 IGO (ne bloque pas le lien).",
+      "verifie_le": "2026-12-09"
+    },
+    {
+      "id": "esc-2021-insuffisance-cardiaque",
+      "titre": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
+      "auteur": "Société européenne de cardiologie (ESC)",
+      "specialites": ["cardiologie"],
+      "langue": "en",
+      "lien": "https://escardio.org/Guidelines/Clinical-Practice-Guidelines/Acute-and-Chronic-Heart-Failure",
+      "motif_retrait": "Titre confirmé. La page ne précise ni l'accès gratuit au texte ni les conditions de réutilisation. La restriction d'usage (personnel et éducatif) mentionnée dans une recherche antérieure n'a pas pu être retrouvée sur cette page : à confirmer avant réintégration.",
+      "verifie_le": "2026-12-09"
+    },
+    {
+      "id": "oms-chirurgie-hopital-district",
+      "titre": "Surgical care at the district hospital",
+      "auteur": "Organisation mondiale de la Santé",
+      "specialites": ["chirurgie"],
+      "langue": "en",
+      "lien": "https://www.who.int/publications/i/item/9241545755",
+      "motif_retrait": "Titre confirmé. Gratuité non indiquée (bouton de téléchargement seul) ; droits réservés ; langue de publication non précisée. Publication de 2003.",
+      "verifie_le": "2026-12-09"
+    },
+    {
+      "id": "afro-simr-guide-introduction-formation-2015",
+      "titre": "Guide pour l'introduction de la surveillance intégrée de la maladie et la riposte dans les programmes des établissements de formation en santé dans la région africaine de l'OMS",
+      "auteur": "OMS Bureau régional pour l'Afrique",
+      "specialites": ["sante-publique"],
+      "langue": "fr",
+      "lien": "https://www.afro.who.int/sites/default/files/2017-06/guide-pour-l%E2%80%99introduction-de-la-simr-dans-les-programmes-des-%C3%A9tablissements-de-formation-en-sant%C3%A9.pdf",
+      "motif_retrait": "Titre exact, éditeur et langue confirmés (PDF de Brazzaville, 2015). La gratuité n'est pas établie : la notice indique « Il est possible de se procurer la présente publication » sans précision. Candidat prioritaire à réintégrer si la gratuité est confirmée.",
+      "verifie_le": "2026-12-09"
+    }
+  ]
+}
