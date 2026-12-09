@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "mise_a_jour": "2026-12-09",
   "avertissement": "Catalogue de liens vers les documents originaux. Aucun contenu n'est copié. Chaque entrée a été vérifiée depuis sa page officielle (titre, éditeur, accès) à la date indiquée. Les publications anciennes sont signalées. Les recommandations évoluent : vérifiez la version la plus récente avant usage.",
   "legende_acces": {
@@ -14,7 +14,10 @@
       "id": "openstax-anatomy-physiology-2e",
       "titre": "Anatomy and Physiology 2e",
       "auteur": "OpenStax (Rice University)",
-      "specialites": ["anatomie", "physiologie"],
+      "specialites": [
+        "anatomie",
+        "physiologie"
+      ],
       "langue": "en",
       "type": "livre",
       "description": "Manuel universitaire d'anatomie et de physiologie humaines, organisé par appareils.",
@@ -31,7 +34,9 @@
       "id": "openstax-microbiology",
       "titre": "Microbiology",
       "auteur": "OpenStax (Rice University)",
-      "specialites": ["infectiologie"],
+      "specialites": [
+        "infectiologie"
+      ],
       "langue": "en",
       "type": "livre",
       "description": "Manuel universitaire de microbiologie, couvrant les bases des maladies infectieuses.",
@@ -48,7 +53,10 @@
       "id": "ncbi-clinical-methods",
       "titre": "Clinical Methods: The History, Physical, and Laboratory Examinations, 3rd edition",
       "auteur": "H. Kenneth Walker, W. Dallas Hall, J. Willis Hurst (éd.)",
-      "specialites": ["semiologie", "medecine-interne"],
+      "specialites": [
+        "semiologie",
+        "medecine-interne"
+      ],
       "langue": "en",
       "type": "livre",
       "description": "Ouvrage de méthode : interrogatoire, examen physique et examens de laboratoire.",
@@ -65,7 +73,9 @@
       "id": "kdigo-ckd-2024",
       "titre": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
       "auteur": "KDIGO (Kidney Disease: Improving Global Outcomes)",
-      "specialites": ["nephrologie"],
+      "specialites": [
+        "nephrologie"
+      ],
       "langue": "en",
       "type": "recommandation",
       "description": "Recommandations internationales pour l'évaluation et la prise en charge de la maladie rénale chronique.",
@@ -82,7 +92,9 @@
       "id": "has-insuffisance-cardiaque-parcours-2014",
       "titre": "Guide parcours de soins insuffisance cardiaque",
       "auteur": "Haute Autorité de santé (HAS)",
-      "specialites": ["cardiologie"],
+      "specialites": [
+        "cardiologie"
+      ],
       "langue": "fr",
       "type": "guide",
       "description": "Guide du parcours de soins de l'insuffisance cardiaque, avec une synthèse des points critiques et un schéma du parcours.",
@@ -99,7 +111,9 @@
       "id": "icrc-oms-soins-primaires-urgence",
       "titre": "Soins primaires d'urgence : Approche du patient gravement malade ou blessé",
       "auteur": "OMS et Comité international de la Croix-Rouge (CICR), avec la Fédération internationale de médecine d'urgence",
-      "specialites": ["urgences"],
+      "specialites": [
+        "urgences"
+      ],
       "langue": "fr",
       "type": "cours",
       "description": "Cours de formation à la prise en charge initiale du patient gravement malade ou blessé, en soins primaires.",
@@ -116,7 +130,9 @@
       "id": "figo-hemorragie-post-partum-2022",
       "titre": "Parcours de soins et protocole clinique FIGO pour l'hémorragie du postpartum",
       "auteur": "FIGO, en partenariat avec l'ICM",
-      "specialites": ["gyneco-obstetrique"],
+      "specialites": [
+        "gyneco-obstetrique"
+      ],
       "langue": "fr",
       "type": "guide",
       "description": "Parcours de soins et protocole clinique pour la prise en charge de l'hémorragie du postpartum, en français.",
@@ -133,7 +149,10 @@
       "id": "liste-nationale-medicaments-essentiels-burkina-2023",
       "titre": "Liste nationale des médicaments essentiels et autres produits de santé, édition 2023 (Enfants 0-14 ans)",
       "auteur": "Ministère de la Santé et de l'Hygiène publique du Burkina Faso (avec l'Agence nationale de régulation pharmaceutique)",
-      "specialites": ["pharmacologie", "pediatrie"],
+      "specialites": [
+        "pharmacologie",
+        "pediatrie"
+      ],
       "langue": "fr",
       "type": "guide",
       "description": "Liste nationale de médicaments essentiels pour les enfants de 0 à 14 ans, par classe thérapeutique.",
@@ -150,7 +169,10 @@
       "id": "liste-nationale-medicaments-essentiels-tchad-2022",
       "titre": "Liste nationale des médicaments essentiels sous dénomination commune internationale (DCI) – Enfants",
       "auteur": "Ministère de la Santé publique et de la Solidarité nationale du Tchad (Direction générale de la pharmacie, du médicament et des laboratoires)",
-      "specialites": ["pharmacologie", "pediatrie"],
+      "specialites": [
+        "pharmacologie",
+        "pediatrie"
+      ],
       "langue": "fr",
       "type": "guide",
       "description": "Liste nationale de médicaments essentiels pour les enfants, en dénomination commune internationale, édition 2022.",
@@ -167,7 +189,9 @@
       "id": "cdc-oms-afro-simr-guide-technique-2011",
       "titre": "Guide technique pour la surveillance intégrée de la maladie et la riposte dans la région africaine",
       "auteur": "OMS Bureau régional pour l'Afrique et CDC (Atlanta)",
-      "specialites": ["sante-publique"],
+      "specialites": [
+        "sante-publique"
+      ],
       "langue": "fr",
       "type": "guide",
       "description": "Guide technique de surveillance intégrée de la maladie et de riposte dans la région africaine de l'OMS, édition française de février 2011.",
@@ -177,6 +201,25 @@
       "licence": "Domaine public, selon la notice CDC",
       "alerte": "Publication ancienne : édition de février 2011. Vérifiez les directives de surveillance en vigueur.",
       "note": "Deuxième édition, version française de février 2011, publiée à Brazzaville et Atlanta.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie"
+    },
+    {
+      "id": "msf-manuel-clinique-vih-tb-soins-primaires-2018",
+      "titre": "Manuel clinique MSF VIH/TB pour les soins de santé primaires",
+      "auteur": "Médecins Sans Frontières (publié via le Southern Africa Medical Unit, SAMU)",
+      "specialites": [
+        "infectiologie"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Manuel clinique pour la prise en charge du VIH et de la tuberculose au niveau des soins de santé primaires, élaboré à partir d'un programme en township d'Afrique du Sud. Publication d'octobre 2018, mise à jour complète de mars 2021.",
+      "lien": "https://www.msf.org.za/sites/default/files/2023-02/Manuel_Clinique_VIH_B_Pour%20Les%20Soins_De_Sante_Primaires%202018_MSF_Mises_A_Jour_De_Mars%202021_fr.pdf",
+      "acces": "conditions",
+      "acces_detail": "Le texte indique qu'une version PDF peut être téléchargée sur le site du SAMU. La gratuité du PDF n'est pas formulée explicitement ; le cours en ligne est annoncé comme gratuit.",
+      "licence": "Creative Commons Attribution - Pas d'utilisation commerciale 4.0 International (CC BY-NC 4.0)",
+      "alerte": "Publication de 2018 (mise à jour de 2021) : vérifiez les recommandations nationales et de l'OMS en vigueur.",
+      "note": "Ressource liée sans reproduction. Respecter la licence : attribution et usage non commercial.",
       "verifie_le": "2026-12-09",
       "statut": "verifie"
     }
