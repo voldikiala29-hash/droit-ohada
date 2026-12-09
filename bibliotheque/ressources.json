@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "mise_a_jour": "2026-12-09",
   "avertissement": "Catalogue de liens vers les documents originaux. Aucun contenu n'est copié. Chaque entrée a été vérifiée depuis sa page officielle (titre, éditeur, accès) à la date indiquée. Les publications anciennes sont signalées. Les recommandations évoluent : vérifiez la version la plus récente avant usage.",
   "legende_acces": {
@@ -67,7 +67,8 @@
       "alerte": "Publication ancienne : édition de 1990 (Butterworths). Elle décrit une méthode de sémiologie, pas des recommandations actuelles.",
       "note": "Pas de version française.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 1990
     },
     {
       "id": "kdigo-ckd-2024",
@@ -86,7 +87,8 @@
       "alerte": null,
       "note": "Publié dans Kidney International 105(4S):S117–S314. Pas de version française.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2024
     },
     {
       "id": "has-insuffisance-cardiaque-parcours-2014",
@@ -105,7 +107,8 @@
       "alerte": "Publication ancienne : guide de juin 2014. Il ne constitue pas une recommandation actuelle ; vérifiez auprès de la HAS les documents en vigueur.",
       "note": "Mis en ligne le 24 juillet 2014.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2014
     },
     {
       "id": "icrc-oms-soins-primaires-urgence",
@@ -124,7 +127,8 @@
       "alerte": null,
       "note": "Date affichée sur la page : 11 juin 2020.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2020
     },
     {
       "id": "figo-hemorragie-post-partum-2022",
@@ -143,7 +147,8 @@
       "alerte": null,
       "note": "Première publication : mars 2022. Financé par MSD for Mothers.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2022
     },
     {
       "id": "liste-nationale-medicaments-essentiels-burkina-2023",
@@ -163,7 +168,8 @@
       "alerte": null,
       "note": "Document national : à appliquer selon les textes en vigueur au Burkina Faso.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2023
     },
     {
       "id": "liste-nationale-medicaments-essentiels-tchad-2022",
@@ -183,7 +189,8 @@
       "alerte": null,
       "note": "Titre tel qu'il figure dans le document. Document national : à appliquer selon les textes en vigueur au Tchad.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2022
     },
     {
       "id": "cdc-oms-afro-simr-guide-technique-2011",
@@ -202,7 +209,8 @@
       "alerte": "Publication ancienne : édition de février 2011. Vérifiez les directives de surveillance en vigueur.",
       "note": "Deuxième édition, version française de février 2011, publiée à Brazzaville et Atlanta.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2011
     },
     {
       "id": "msf-manuel-clinique-vih-tb-soins-primaires-2018",
@@ -221,7 +229,8 @@
       "alerte": "Publication de 2018 (mise à jour de 2021) : vérifiez les recommandations nationales et de l'OMS en vigueur.",
       "note": "Ressource liée sans reproduction. Respecter la licence : attribution et usage non commercial.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2018
     },
     {
       "id": "ulg-carnet-pediatrie-afrique-2013",
@@ -240,7 +249,8 @@
       "alerte": "Publication de 2013 : contenu ancien, à recouper avec les recommandations pédiatriques actuelles.",
       "note": "Lien uniquement vers la notice ORBi, sans copie du fichier.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2013
     },
     {
       "id": "msf-guide-clinique-therapeutique-2024",
@@ -261,7 +271,8 @@
       "alerte": "",
       "note": "Le PDF n'est pas hébergé sur Salle de Garde.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2024
     },
     {
       "id": "msf-medicaments-essentiels-2022",
@@ -280,7 +291,8 @@
       "alerte": "Vérifiez les posologies auprès des notices fabricants et de la liste OMS en vigueur.",
       "note": "Le PDF n'est pas hébergé sur Salle de Garde.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2022
     },
     {
       "id": "msf-soins-obstetricaux-neonatals-essentiels-2019",
@@ -300,7 +312,8 @@
       "alerte": "Édition de 2019 : vérifiez les protocoles nationaux en vigueur.",
       "note": "Le PDF n'est pas hébergé sur Salle de Garde.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2019
     },
     {
       "id": "cicr-hopitaux-blesses-de-guerre-2003",
@@ -320,7 +333,8 @@
       "alerte": "Publication de 2003 : document ancien, à recouper avec les pratiques actuelles de chirurgie de guerre.",
       "note": "Lien uniquement vers le PDF officiel du CICR.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2003
     },
     {
       "id": "oms-prise-en-charge-enfant-infection-grave-2000",
@@ -340,7 +354,8 @@
       "alerte": "Publication de 2000 : document ancien, remplacé en partie par les recommandations ETAT et les manuels de l'OMS plus récents.",
       "note": "Lien uniquement vers la page OMS.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2000
     },
     {
       "id": "oms-etat-enfant-gravement-malade-2016",
@@ -360,7 +375,8 @@
       "alerte": "Recommandation de 2016 : complète les modules ETAT de 2005 ; vérifiez les mises à jour de l'OMS.",
       "note": "Lien vers la version NCBI de la publication OMS.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2016
     },
     {
       "id": "oms-surgical-care-district-hospital-2003",
@@ -381,7 +397,8 @@
       "alerte": "Publication de 2003 : document ancien, à recouper avec les recommandations chirurgicales actuelles de l'OMS.",
       "note": "Lien uniquement vers la page OMS. La version française n'a pas été trouvée sur un site officiel.",
       "verifie_le": "2026-12-09",
-      "statut": "verifie"
+      "statut": "verifie",
+      "annee": 2003
     }
   ]
 }
