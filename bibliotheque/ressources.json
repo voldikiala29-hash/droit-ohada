@@ -1,0 +1,404 @@
+{
+  "version": 6,
+  "mise_a_jour": "2026-12-09",
+  "avertissement": "Catalogue de liens vers les documents originaux. Aucun contenu n'est copié. Chaque entrée a été vérifiée depuis sa page officielle (titre, éditeur, accès) à la date indiquée. Les publications anciennes sont signalées. Les recommandations évoluent : vérifiez la version la plus récente avant usage.",
+  "legende_acces": {
+    "consultation_gratuite": "Consultation gratuite en ligne, sans téléchargement garanti",
+    "telechargement_gratuit": "Téléchargement gratuit du document (PDF)",
+    "gratuit_avec_compte": "Gratuit, après création d'un compte",
+    "conditions": "Accès soumis à conditions",
+    "a_confirmer": "Accès à confirmer"
+  },
+  "ressources": [
+    {
+      "id": "openstax-anatomy-physiology-2e",
+      "titre": "Anatomy and Physiology 2e",
+      "auteur": "OpenStax (Rice University)",
+      "specialites": [
+        "anatomie",
+        "physiologie"
+      ],
+      "langue": "en",
+      "type": "livre",
+      "description": "Manuel universitaire d'anatomie et de physiologie humaines, organisé par appareils.",
+      "lien": "https://openstax.org/books/anatomy-and-physiology-2e",
+      "acces": "consultation_gratuite",
+      "acces_detail": "Lecture en ligne gratuite ; version PDF gratuite sur openstax.org.",
+      "licence": "CC BY 4.0 (attribution requise)",
+      "alerte": null,
+      "note": "Pas de version française.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie"
+    },
+    {
+      "id": "openstax-microbiology",
+      "titre": "Microbiology",
+      "auteur": "OpenStax (Rice University)",
+      "specialites": [
+        "infectiologie"
+      ],
+      "langue": "en",
+      "type": "livre",
+      "description": "Manuel universitaire de microbiologie, couvrant les bases des maladies infectieuses.",
+      "lien": "https://openstax.org/books/microbiology",
+      "acces": "gratuit_avec_compte",
+      "acces_detail": "Lecture gratuite après connexion à un compte OpenStax gratuit.",
+      "licence": "CC BY 4.0 (attribution requise)",
+      "alerte": null,
+      "note": "Pas de version française.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie"
+    },
+    {
+      "id": "ncbi-clinical-methods",
+      "titre": "Clinical Methods: The History, Physical, and Laboratory Examinations, 3rd edition",
+      "auteur": "H. Kenneth Walker, W. Dallas Hall, J. Willis Hurst (éd.)",
+      "specialites": [
+        "semiologie",
+        "medecine-interne"
+      ],
+      "langue": "en",
+      "type": "livre",
+      "description": "Ouvrage de méthode : interrogatoire, examen physique et examens de laboratoire.",
+      "lien": "https://www.ncbi.nlm.nih.gov/books/NBK361/",
+      "acces": "consultation_gratuite",
+      "acces_detail": "Lecture gratuite sur NCBI Bookshelf.",
+      "licence": "Non indiquée sur les pages consultées : lien uniquement",
+      "alerte": "Publication ancienne : édition de 1990 (Butterworths). Elle décrit une méthode de sémiologie, pas des recommandations actuelles.",
+      "note": "Pas de version française.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 1990
+    },
+    {
+      "id": "kdigo-ckd-2024",
+      "titre": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      "auteur": "KDIGO (Kidney Disease: Improving Global Outcomes)",
+      "specialites": [
+        "nephrologie"
+      ],
+      "langue": "en",
+      "type": "recommandation",
+      "description": "Recommandations internationales pour l'évaluation et la prise en charge de la maladie rénale chronique.",
+      "lien": "https://kdigo.org/guidelines/ckd/",
+      "acces": "consultation_gratuite",
+      "acces_detail": "La page KDIGO donne accès aux outils et au résumé des recommandations. Le texte complet est publié par l'éditeur (Kidney International).",
+      "licence": "Non précisée sur la page consultée : lien uniquement",
+      "alerte": null,
+      "note": "Publié dans Kidney International 105(4S):S117–S314. Pas de version française.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2024
+    },
+    {
+      "id": "has-insuffisance-cardiaque-parcours-2014",
+      "titre": "Guide parcours de soins insuffisance cardiaque",
+      "auteur": "Haute Autorité de santé (HAS)",
+      "specialites": [
+        "cardiologie"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Guide du parcours de soins de l'insuffisance cardiaque, avec une synthèse des points critiques et un schéma du parcours.",
+      "lien": "https://www.has-sante.fr/jcms/c_1242988/fr/guide-parcours-de-soins-insuffisance-cardiaque",
+      "acces": "consultation_gratuite",
+      "acces_detail": "Documents consultables gratuitement sur le site de la HAS.",
+      "licence": "Documents publics du site HAS",
+      "alerte": "Publication ancienne : guide de juin 2014. Il ne constitue pas une recommandation actuelle ; vérifiez auprès de la HAS les documents en vigueur.",
+      "note": "Mis en ligne le 24 juillet 2014.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2014
+    },
+    {
+      "id": "icrc-oms-soins-primaires-urgence",
+      "titre": "Soins primaires d'urgence : Approche du patient gravement malade ou blessé",
+      "auteur": "OMS et Comité international de la Croix-Rouge (CICR), avec la Fédération internationale de médecine d'urgence",
+      "specialites": [
+        "urgences"
+      ],
+      "langue": "fr",
+      "type": "cours",
+      "description": "Cours de formation à la prise en charge initiale du patient gravement malade ou blessé, en soins primaires.",
+      "lien": "https://www.icrc.org/fr/publication/basic-emergency-care-approach-acutely-ill-and-injured",
+      "acces": "consultation_gratuite",
+      "acces_detail": "La page du CICR indique que le cours est « en libre accès ». Le bouton « Obtenir la publication » renvoie à la boutique du CICR : ne pas confondre avec un téléchargement.",
+      "licence": "Non précisée sur la page consultée : lien uniquement",
+      "alerte": null,
+      "note": "Date affichée sur la page : 11 juin 2020.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2020
+    },
+    {
+      "id": "figo-hemorragie-post-partum-2022",
+      "titre": "Parcours de soins et protocole clinique FIGO pour l'hémorragie du postpartum",
+      "auteur": "FIGO, en partenariat avec l'ICM",
+      "specialites": [
+        "gyneco-obstetrique"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Parcours de soins et protocole clinique pour la prise en charge de l'hémorragie du postpartum, en français.",
+      "lien": "https://www.figo.org/sites/default/files/2022-04/FIGO%20generic%20protocols%20PPH_FR%20-%20April%202022.pdf",
+      "acces": "telechargement_gratuit",
+      "acces_detail": "PDF accessible directement sur figo.org.",
+      "licence": "Aucune licence indiquée : lien uniquement, sans reproduction",
+      "alerte": null,
+      "note": "Première publication : mars 2022. Financé par MSD for Mothers.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2022
+    },
+    {
+      "id": "liste-nationale-medicaments-essentiels-burkina-2023",
+      "titre": "Liste nationale des médicaments essentiels et autres produits de santé, édition 2023 (Enfants 0-14 ans)",
+      "auteur": "Ministère de la Santé et de l'Hygiène publique du Burkina Faso (avec l'Agence nationale de régulation pharmaceutique)",
+      "specialites": [
+        "pharmacologie",
+        "pediatrie"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Liste nationale de médicaments essentiels pour les enfants de 0 à 14 ans, par classe thérapeutique.",
+      "lien": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/afro_neml/burkina-faso-2023.pdf",
+      "acces": "telechargement_gratuit",
+      "acces_detail": "PDF public hébergé par l'OMS (cdn.who.int).",
+      "licence": "Droits non indiqués dans le texte consulté : lien uniquement",
+      "alerte": null,
+      "note": "Document national : à appliquer selon les textes en vigueur au Burkina Faso.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2023
+    },
+    {
+      "id": "liste-nationale-medicaments-essentiels-tchad-2022",
+      "titre": "Liste nationale des médicaments essentiels sous dénomination commune internationale (DCI) – Enfants",
+      "auteur": "Ministère de la Santé publique et de la Solidarité nationale du Tchad (Direction générale de la pharmacie, du médicament et des laboratoires)",
+      "specialites": [
+        "pharmacologie",
+        "pediatrie"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Liste nationale de médicaments essentiels pour les enfants, en dénomination commune internationale, édition 2022.",
+      "lien": "https://www.afro.who.int/sites/default/files/2023-07/LNME%202022-Tchad%2001%2009%2022-1.pdf",
+      "acces": "telechargement_gratuit",
+      "acces_detail": "PDF public hébergé par l'OMS Afrique (afro.who.int).",
+      "licence": "Droits non indiqués dans le texte consulté : lien uniquement",
+      "alerte": null,
+      "note": "Titre tel qu'il figure dans le document. Document national : à appliquer selon les textes en vigueur au Tchad.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2022
+    },
+    {
+      "id": "cdc-oms-afro-simr-guide-technique-2011",
+      "titre": "Guide technique pour la surveillance intégrée de la maladie et la riposte dans la région africaine",
+      "auteur": "OMS Bureau régional pour l'Afrique et CDC (Atlanta)",
+      "specialites": [
+        "sante-publique"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Guide technique de surveillance intégrée de la maladie et de riposte dans la région africaine de l'OMS, édition française de février 2011.",
+      "lien": "https://stacks.cdc.gov/view/cdc/22178",
+      "acces": "telechargement_gratuit",
+      "acces_detail": "Document du domaine public, accessible sur la bibliothèque numérique du CDC.",
+      "licence": "Domaine public, selon la notice CDC",
+      "alerte": "Publication ancienne : édition de février 2011. Vérifiez les directives de surveillance en vigueur.",
+      "note": "Deuxième édition, version française de février 2011, publiée à Brazzaville et Atlanta.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2011
+    },
+    {
+      "id": "msf-manuel-clinique-vih-tb-soins-primaires-2018",
+      "titre": "Manuel clinique MSF VIH/TB pour les soins de santé primaires",
+      "auteur": "Médecins Sans Frontières (publié via le Southern Africa Medical Unit, SAMU)",
+      "specialites": [
+        "infectiologie"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Manuel clinique pour la prise en charge du VIH et de la tuberculose au niveau des soins de santé primaires, élaboré à partir d'un programme en township d'Afrique du Sud. Publication d'octobre 2018, mise à jour complète de mars 2021.",
+      "lien": "https://www.msf.org.za/sites/default/files/2023-02/Manuel_Clinique_VIH_B_Pour%20Les%20Soins_De_Sante_Primaires%202018_MSF_Mises_A_Jour_De_Mars%202021_fr.pdf",
+      "acces": "conditions",
+      "acces_detail": "Le texte indique qu'une version PDF peut être téléchargée sur le site du SAMU. La gratuité du PDF n'est pas formulée explicitement ; le cours en ligne est annoncé comme gratuit.",
+      "licence": "Creative Commons Attribution - Pas d'utilisation commerciale 4.0 International (CC BY-NC 4.0)",
+      "alerte": "Publication de 2018 (mise à jour de 2021) : vérifiez les recommandations nationales et de l'OMS en vigueur.",
+      "note": "Ressource liée sans reproduction. Respecter la licence : attribution et usage non commercial.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2018
+    },
+    {
+      "id": "ulg-carnet-pediatrie-afrique-2013",
+      "titre": "Carnet de pédiatrie en Afrique : mon stage en pédiatrie",
+      "auteur": "Oreste Battisti, Université de Liège (ORBi)",
+      "specialites": [
+        "pediatrie"
+      ],
+      "langue": "fr",
+      "type": "cours",
+      "description": "Cours synthétique pour un stage de pédiatrie-néonatologie dans un pays d'Afrique, rédigé par le Département des sciences cliniques de l'Université de Liège. Publication de juin 2013.",
+      "lien": "https://orbi.uliege.be/handle/2268/151139",
+      "acces": "telechargement_gratuit",
+      "acces_detail": "Fichier PDF proposé en téléchargement direct sur le dépôt institutionnel ORBi ; aucune mention de frais.",
+      "licence": "Conditions de réutilisation non précisées sur la page (« All documents in ORBi are protected by a user license »)",
+      "alerte": "Publication de 2013 : contenu ancien, à recouper avec les recommandations pédiatriques actuelles.",
+      "note": "Lien uniquement vers la notice ORBi, sans copie du fichier.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2013
+    },
+    {
+      "id": "msf-guide-clinique-therapeutique-2024",
+      "titre": "Guide clinique et thérapeutique",
+      "auteur": "Médecins Sans Frontières",
+      "specialites": [
+        "medecine-interne",
+        "pediatrie",
+        "infectiologie"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Guide pratique pour le diagnostic et le traitement en dispensaire et hôpital de premier niveau, destiné aux prescripteurs. Édition de décembre 2024 (ISBN 978-2-37585-279-8).",
+      "lien": "https://medicalguidelines.msf.org/sites/default/files/pdf/guideline-170-fr.pdf",
+      "acces": "consultation_gratuite",
+      "acces_detail": "Consultation publique sur le site officiel des guides MSF, sans connexion ; aucune mention de frais.",
+      "licence": "Tous droits de reproduction, de traduction et d'adaptation réservés (MSF) : lien uniquement",
+      "alerte": "",
+      "note": "Le PDF n'est pas hébergé sur Salle de Garde.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2024
+    },
+    {
+      "id": "msf-medicaments-essentiels-2022",
+      "titre": "Médicaments essentiels : guide pratique d'utilisation",
+      "auteur": "Médecins Sans Frontières",
+      "specialites": [
+        "pharmacologie"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Guide pratique d'utilisation des médicaments essentiels à l'usage des médecins, pharmaciens, infirmiers et auxiliaires de santé. Édition de décembre 2022 ; le fichier consulté porte une date d'export de janvier 2026.",
+      "lien": "https://medicalguidelines.msf.org/sites/default/files/pdf/guideline-339-fr.pdf",
+      "acces": "consultation_gratuite",
+      "acces_detail": "Consultation publique sur le site officiel des guides MSF, sans connexion ; aucune mention de frais.",
+      "licence": "Tous droits de reproduction, de traduction et d'adaptation réservés (MSF) : lien uniquement",
+      "alerte": "Vérifiez les posologies auprès des notices fabricants et de la liste OMS en vigueur.",
+      "note": "Le PDF n'est pas hébergé sur Salle de Garde.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2022
+    },
+    {
+      "id": "msf-soins-obstetricaux-neonatals-essentiels-2019",
+      "titre": "Soins obstétricaux et néonatals essentiels : guide pratique",
+      "auteur": "Médecins Sans Frontières",
+      "specialites": [
+        "gyneco-obstetrique",
+        "pediatrie"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Guide pratique à l'usage des sages-femmes, médecins obstétriciens et personnels confrontés aux urgences obstétricales, avec distinction des structures SONUB et SONUC. Édition 2019.",
+      "lien": "https://medicalguidelines.msf.org/sites/default/files/pdf/guideline-449-fr.pdf",
+      "acces": "consultation_gratuite",
+      "acces_detail": "Consultation publique sur le site officiel des guides MSF, sans connexion ; aucune mention de frais.",
+      "licence": "Tous droits de reproduction, de traduction et d'adaptation réservés (MSF) : lien uniquement",
+      "alerte": "Édition de 2019 : vérifiez les protocoles nationaux en vigueur.",
+      "note": "Le PDF n'est pas hébergé sur Salle de Garde.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2019
+    },
+    {
+      "id": "cicr-hopitaux-blesses-de-guerre-2003",
+      "titre": "Les hôpitaux pour blessés de guerre : guide pratique pour la mise en place et le fonctionnement d'un hôpital chirurgical",
+      "auteur": "Comité international de la Croix-Rouge (CICR)",
+      "specialites": [
+        "chirurgie",
+        "urgences"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Guide pratique d'organisation d'un hôpital chirurgical en zone de conflit armé : fonctionnement du bloc, soins postopératoires, unité de soins intensifs, traumatismes des membres. Édition d'avril 2003.",
+      "lien": "https://www.icrc.org/fre/assets/files/other/icrc_001_0714.pdf",
+      "acces": "telechargement_gratuit",
+      "acces_detail": "Document PDF en téléchargement direct sur le site officiel du CICR ; aucune mention de frais.",
+      "licence": "Aucune condition de reproduction indiquée dans le document",
+      "alerte": "Publication de 2003 : document ancien, à recouper avec les pratiques actuelles de chirurgie de guerre.",
+      "note": "Lien uniquement vers le PDF officiel du CICR.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2003
+    },
+    {
+      "id": "oms-prise-en-charge-enfant-infection-grave-2000",
+      "titre": "Prise en charge de l'enfant atteint d'infection grave ou de malnutrition sévère : directives de soins pour les centres de transfert de premier niveau",
+      "auteur": "Organisation mondiale de la Santé et UNICEF",
+      "specialites": [
+        "pediatrie",
+        "urgences"
+      ],
+      "langue": "fr",
+      "type": "guide",
+      "description": "Processus de prise en charge par étapes des enfants malades à leur arrivée à l'hôpital, avec triage et évaluation orientée. Publication de 2000 ; copyright OMS 2002.",
+      "lien": "https://www.who.int/fr/publications/i/item/WHO-FCH-CAH-00.1",
+      "acces": "telechargement_gratuit",
+      "acces_detail": "Bouton de téléchargement direct sur la page officielle de l'OMS (2,2 Mo) ; aucune mention de prix ni d'achat.",
+      "licence": "Tous droits réservés (OMS, 2002)",
+      "alerte": "Publication de 2000 : document ancien, remplacé en partie par les recommandations ETAT et les manuels de l'OMS plus récents.",
+      "note": "Lien uniquement vers la page OMS.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2000
+    },
+    {
+      "id": "oms-etat-enfant-gravement-malade-2016",
+      "titre": "Paediatric emergency triage, assessment and treatment: care of critically-ill children (Updated guideline)",
+      "auteur": "Organisation mondiale de la Santé",
+      "specialites": [
+        "pediatrie",
+        "urgences"
+      ],
+      "langue": "en",
+      "type": "recommandation",
+      "description": "Recommandations de l'OMS pour le triage, l'évaluation et le traitement d'urgence des enfants gravement malades admis à l'hôpital (ETAT). Édition de 2016, consultable sur NCBI Bookshelf.",
+      "lien": "https://ncbi.nlm.nih.gov/books/NBK350528",
+      "acces": "consultation_gratuite",
+      "acces_detail": "Texte intégral consultable gratuitement sur NCBI Bookshelf, sans connexion.",
+      "licence": "Droits de l'OMS ; conditions de réutilisation non précisées sur la page consultée",
+      "alerte": "Recommandation de 2016 : complète les modules ETAT de 2005 ; vérifiez les mises à jour de l'OMS.",
+      "note": "Lien vers la version NCBI de la publication OMS.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2016
+    },
+    {
+      "id": "oms-surgical-care-district-hospital-2003",
+      "titre": "Surgical care at the district hospital",
+      "auteur": "Organisation mondiale de la Santé",
+      "specialites": [
+        "chirurgie",
+        "anesthesie",
+        "pediatrie"
+      ],
+      "langue": "en",
+      "type": "guide",
+      "description": "Manuel pratique de chirurgie en hôpital de district pour les structures à ressources limitées, avec des chapitres sur l'anesthésie et la chirurgie pédiatrique. Publication de 2003.",
+      "lien": "https://www.who.int/publications/i/item/9241545755",
+      "acces": "telechargement_gratuit",
+      "acces_detail": "Bouton « Download (6.6 MB) » sur la page officielle de l'OMS, renvoyant vers IRIS ; aucune mention de prix ni d'achat.",
+      "licence": "Tous droits réservés (OMS, 2003) : lien uniquement",
+      "alerte": "Publication de 2003 : document ancien, à recouper avec les recommandations chirurgicales actuelles de l'OMS.",
+      "note": "Lien uniquement vers la page OMS. La version française n'a pas été trouvée sur un site officiel.",
+      "verifie_le": "2026-12-09",
+      "statut": "verifie",
+      "annee": 2003
+    }
+  ]
+}

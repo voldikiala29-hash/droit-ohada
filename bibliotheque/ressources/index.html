@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ressources gratuites | Bibliothèque médicale | Salle de Garde</title>
+<meta name="description" content="Livres, cours, guides et recommandations médicales gratuits, avec liens vers les pages officielles des éditeurs.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://salledegarde.online/bibliotheque/ressources/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ressources médicales gratuites | Salle de Garde">
+<meta property="og:description" content="Liens vers des livres, cours et recommandations médicales en libre accès.">
+<meta property="og:url" content="https://salledegarde.online/bibliotheque/ressources/">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  :root {
+    --turquoise: #0d9488;
+    --turquoise-fonce: #0f766e;
+    --turquoise-clair: #e6f5f3;
+    --beige: #f5efe3;
+    --blanc: #ffffff;
+    --texte: #1e2b2b;
+    --muted: #5b6b6b;
+    --ligne: #e3dccb;
+    --ambre-fond: #fbf3dc;
+    --ambre-texte: #7a4f00;
+  }
+  body { background: var(--beige); color: var(--texte); }
+  .lib { max-width: 1040px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; width: 100%; overflow-wrap: anywhere; }
+  .lib * { box-sizing: border-box; }
+  .hero { background: var(--blanc); border: 1px solid var(--ligne); border-top: 4px solid var(--turquoise); border-radius: 12px; padding: 20px; margin: 12px 0 18px; }
+  .hero .kicker { margin: 0 0 6px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--turquoise-fonce); font-weight: 600; }
+  .hero h1 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.2; }
+  .hero .lead { margin: 0 0 12px; color: var(--texte); }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .stats li { background: var(--turquoise-clair); color: var(--turquoise-fonce); border-radius: 999px; padding: 4px 12px; font-size: .85rem; font-weight: 600; }
+  .barre { background: var(--blanc); border: 1px solid var(--ligne); border-radius: 12px; padding: 14px; display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+  .barre .recherche { grid-column: 1 / -1; }
+  .barre label { display: block; font-size: .8rem; color: var(--muted); margin: 0 0 4px; }
+  .barre input, .barre select { width: 100%; min-height: 44px; font: inherit; font-size: 1rem; padding: 8px 10px; border: 1px solid var(--ligne); border-radius: 8px; background: var(--blanc); color: var(--texte); }
+  .barre input:focus, .barre select:focus, .btn:focus, .btn-reset:focus { outline: 3px solid var(--turquoise); outline-offset: 2px; }
+  .barre .spec { grid-column: 1 / -1; }
+  .bilan { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 8px; font-size: .92rem; color: var(--muted); }
+  .btn-reset { font: inherit; font-size: .9rem; min-height: 40px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--turquoise-fonce); background: var(--blanc); color: var(--turquoise-fonce); cursor: pointer; }
+  .cartes { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  .fiche { background: var(--blanc); border: 1px solid var(--ligne); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .fiche-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: .75rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--ligne); background: var(--beige); color: var(--texte); }
+  .chip-type { background: var(--turquoise-clair); border-color: #b9e3dd; color: var(--turquoise-fonce); font-weight: 600; }
+  .fiche h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+  .fiche-meta { margin: 0; font-size: .85rem; color: var(--muted); }
+  .fiche-desc { margin: 0; font-size: .95rem; }
+  .acces { margin: 0; font-size: .85rem; font-weight: 600; }
+  .acces::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--turquoise); }
+  .acces.cond { color: var(--ambre-texte); }
+  .acces.cond::before { background: #c08a2b; }
+  .juridique { margin: 0; font-size: .8rem; color: var(--muted); }
+  .ancien { margin: 0; font-size: .8rem; color: var(--ambre-texte); background: var(--ambre-fond); border-radius: 6px; padding: 6px 8px; }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border-radius: 8px; background: var(--turquoise-fonce); color: var(--blanc); text-decoration: none; font-weight: 600; margin-top: 4px; }
+  .btn:hover { background: #115e59; }
+  .verif { margin: 0; font-size: .75rem; color: var(--muted); text-align: center; }
+  .vide { background: var(--blanc); border: 1px dashed var(--ligne); border-radius: 12px; padding: 16px; }
+  .methode, .avert { background: var(--blanc); border: 1px solid var(--ligne); border-radius: 12px; padding: 16px 18px; margin: 22px 0; }
+  .methode h2, .avert h2 { font-size: 1.1rem; margin: 0 0 8px; }
+  .methode p, .avert p { margin: 0 0 8px; font-size: .95rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .crumbs { overflow-wrap: anywhere; }
+  @media (min-width: 640px) {
+    .hero h1 { font-size: 2rem; }
+    .barre { grid-template-columns: 2fr 1fr 1fr 1fr; }
+    .barre .spec { grid-column: auto; }
+    .cartes { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 900px) {
+    .cartes { grid-template-columns: 1fr 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/"><svg viewBox="0 0 40 20" aria-hidden="true"><polyline points="0,11 9,11 12,4 16,17 20,2 24,11 40,11" fill="none" stroke="#0d9488" stroke-width="2.5"/></svg>Salle de Garde</a>
+  <nav class="nav" aria-label="Navigation principale"><a href="/">Accueil</a><a href="/bibliotheque/" aria-current="page">Bibliothèque</a><a href="/contact.html">Contact</a></nav>
+</div></header>
+
+<main class="lib">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/bibliotheque/">Bibliothèque</a> › Ressources gratuites</nav>
+
+<section class="hero" aria-labelledby="titre">
+  <p class="kicker">Bibliothèque universitaire</p>
+  <h1 id="titre">Ressources médicales gratuites</h1>
+  <p class="lead">Livres, cours, guides et recommandations en libre accès, avec un lien direct vers la page officielle de chaque document. Rien n'est copié ni hébergé ici.</p>
+  <ul class="stats" aria-live="polite">
+    <li id="n-total">Chargement du catalogue…</li>
+  </ul>
+</section>
+
+<form class="barre" role="search" onsubmit="return false">
+  <div class="recherche">
+    <label for="q">Rechercher par titre, auteur, éditeur ou spécialité</label>
+    <input id="q" type="search" placeholder="Ex. : pédiatrie, OMS, hémorragie" autocomplete="off">
+  </div>
+  <div>
+    <label for="f-langue">Langue</label>
+    <select id="f-langue">
+      <option value="">Toutes les langues</option>
+      <option value="fr">Français</option>
+      <option value="en">Anglais</option>
+    </select>
+  </div>
+  <div>
+    <label for="f-type">Type de document</label>
+    <select id="f-type">
+      <option value="">Tous les types</option>
+      <option value="livre">Livres</option>
+      <option value="cours">Cours</option>
+      <option value="guide">Guides</option>
+      <option value="recommandation">Recommandations</option>
+    </select>
+  </div>
+  <div>
+    <label for="f-acces">Accès</label>
+    <select id="f-acces">
+      <option value="">Tous les accès</option>
+      <option value="consultation_gratuite">Consultation publique gratuite</option>
+      <option value="telechargement_gratuit">Téléchargement gratuit</option>
+      <option value="gratuit_avec_compte">Gratuit après création de compte</option>
+      <option value="conditions">Licence ou conditions particulières</option>
+    </select>
+  </div>
+  <div class="spec">
+    <label for="f-spec">Spécialité</label>
+    <select id="f-spec"><option value="">Toutes les spécialités</option></select>
+  </div>
+</form>
+
+<div class="bilan">
+  <p id="compte" aria-live="polite" role="status"></p>
+  <button type="button" id="reset" class="btn-reset" hidden>Réinitialiser les filtres</button>
+</div>
+
+<section aria-label="Résultats">
+  <div id="liste" class="cartes"></div>
+  <p id="vide" class="vide" hidden>Aucune ressource ne correspond à ces critères. Essayez un autre mot-clé ou réinitialisez les filtres.</p>
+</section>
+
+<section class="methode" aria-labelledby="methode">
+  <h2 id="methode">Comment nous sélectionnons</h2>
+  <p>Nous privilégions les sources officielles (OMS, CICR, MSF, sociétés savantes, universités) dont la page de publication est accessible sans achat. Un accès gratuit ne signifie pas une autorisation de republier : les conditions sont indiquées sur chaque fiche.</p>
+  <p>Salle de Garde assure la sélection et le référencement de ces ressources, sans en être l'auteur : la rédaction et les droits restent à leurs éditeurs d'origine (OMS, CICR, MSF, universités, etc.).</p>
+  <p>Les dates de publication sont indiquées. Les documents anciens sont signalés : vérifiez toujours la version la plus récente avant usage. Un lien qui ne fonctionne plus peut être signalé via la <a href="/contact.html">page de contact</a>.</p>
+</section>
+
+<aside class="avert" aria-labelledby="av">
+  <h2 id="av">Avertissement</h2>
+  <p>Ces ressources sont pédagogiques. Elles ne remplacent ni un référentiel national, ni l'avis d'un médecin.</p>
+</aside>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <p>Salle de Garde · <a href="/bibliotheque/">Bibliothèque</a> · <a href="/politique-confidentialite.html">Confidentialité</a> · <a href="/contact.html">Contact</a></p>
+</div></footer>
+
+<script>
+(function () {
+  var ACCES = {
+    consultation_gratuite: { label: 'Consultation publique gratuite', cond: false },
+    telechargement_gratuit: { label: 'Téléchargement gratuit', cond: false },
+    gratuit_avec_compte: { label: 'Gratuit après création de compte', cond: true },
+    conditions: { label: 'Licence ou conditions particulières', cond: true },
+    a_confirmer: { label: 'Accès à confirmer', cond: true }
+  };
+  var SPEC = {
+    anatomie: 'Anatomie', physiologie: 'Physiologie', semiologie: 'Sémiologie médicale',
+    'medecine-interne': 'Médecine interne', cardiologie: 'Cardiologie', nephrologie: 'Néphrologie',
+    pediatrie: 'Pédiatrie', 'gyneco-obstetrique': 'Gynéco-obstétrique', chirurgie: 'Chirurgie',
+    anesthesie: 'Anesthésie-réanimation', urgences: 'Urgences médicales', infectiologie: 'Infectiologie',
+    'sante-publique': 'Santé publique', pharmacologie: 'Pharmacologie'
+  };
+  var TYPE = { livre: 'Livre', cours: 'Cours', guide: 'Guide', recommandation: 'Recommandation' };
+  var LANGUE = { fr: 'Français', en: 'Anglais' };
+
+  var data = [];
+  var ANNEE_ACTUELLE = new Date().getFullYear();
+
+  function normaliser(s) {
+    return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function texteRecherche(r) {
+    var specs = r.specialites.map(function (s) { return SPEC[s] || s; });
+    return normaliser([r.titre, r.auteur, r.description, r.note, specs.join(' '),
+      TYPE[r.type] || '', LANGUE[r.langue] || '', r.annee ? String(r.annee) : ''].join(' '));
+  }
+
+  function correspond(r, mots, f) {
+    if (f.spec && r.specialites.indexOf(f.spec) === -1) return false;
+    if (f.langue && r.langue !== f.langue) return false;
+    if (f.type && r.type !== f.type) return false;
+    if (f.acces && r.acces !== f.acces) return false;
+    var texte = texteRecherche(r);
+    return mots.every(function (m) { return texte.indexOf(m) !== -1; });
+  }
+
+  function fiche(r) {
+    var art = el('article', 'fiche');
+
+    var tags = el('div', 'fiche-tags');
+    tags.appendChild(el('span', 'chip chip-type', TYPE[r.type] || r.type));
+    r.specialites.forEach(function (s) { tags.appendChild(el('span', 'chip', SPEC[s] || s)); });
+    tags.appendChild(el('span', 'chip', LANGUE[r.langue] || r.langue));
+    art.appendChild(tags);
+
+    art.appendChild(el('h3', '', r.titre));
+    art.appendChild(el('p', 'fiche-meta', 'Éditeur : ' + r.auteur + ' · Année : ' + (r.annee || 'non précisée')));
+    art.appendChild(el('p', 'fiche-desc', r.description));
+
+    var acc = ACCES[r.acces] || { label: r.acces, cond: true };
+    art.appendChild(el('p', 'acces' + (acc.cond ? ' cond' : ''), acc.label));
+    if (r.acces_detail) art.appendChild(el('p', 'juridique', r.acces_detail));
+    if (r.licence) art.appendChild(el('p', 'juridique', 'Réutilisation : ' + r.licence));
+
+    if (r.annee && ANNEE_ACTUELLE - r.annee >= 5) {
+      art.appendChild(el('p', 'ancien', 'Publication ancienne (' + r.annee + ') : ne pas la lire comme une recommandation actuelle.'));
+    }
+    if (r.alerte) art.appendChild(el('p', 'juridique', r.alerte));
+
+    var lien = el('a', 'btn', 'Consulter la ressource');
+    lien.href = r.lien;
+    lien.target = '_blank';
+    lien.rel = 'noopener noreferrer';
+    lien.setAttribute('aria-label', 'Consulter la ressource « ' + r.titre + ' » (page officielle, nouvel onglet)');
+    art.appendChild(lien);
+
+    art.appendChild(el('p', 'verif', 'Vérifiée le ' + r.verifie_le + ' · page officielle'));
+    return art;
+  }
+
+  function lireFiltres() {
+    return {
+      q: normaliser(document.getElementById('q').value.trim()),
+      spec: document.getElementById('f-spec').value,
+      langue: document.getElementById('f-langue').value,
+      type: document.getElementById('f-type').value,
+      acces: document.getElementById('f-acces').value
+    };
+  }
+
+  function rendre() {
+    var f = lireFiltres();
+    var mots = f.q ? f.q.split(/\s+/) : [];
+    var liste = document.getElementById('liste');
+    liste.textContent = '';
+    var n = 0;
+    data.forEach(function (r) {
+      if (!correspond(r, mots, f)) return;
+      liste.appendChild(fiche(r));
+      n++;
+    });
+    var actifs = f.q || f.spec || f.langue || f.type || f.acces;
+    document.getElementById('vide').hidden = n > 0;
+    document.getElementById('reset').hidden = !actifs;
+    document.getElementById('compte').textContent = n + ' ressource' + (n > 1 ? 's' : '') + ' affichée' + (n > 1 ? 's' : '') + ' sur ' + data.length;
+  }
+
+  function remplirSpecialites() {
+    var select = document.getElementById('f-spec');
+    Object.keys(SPEC).forEach(function (k) {
+      var nb = data.filter(function (r) { return r.specialites.indexOf(k) !== -1; }).length;
+      if (nb === 0) return;
+      var o = el('option', '', SPEC[k] + ' (' + nb + ')');
+      o.value = k;
+      select.appendChild(o);
+    });
+  }
+
+  function appliquerUrl() {
+    var p = new URLSearchParams(window.location.search);
+    if (p.get('q')) document.getElementById('q').value = p.get('q');
+    if (p.get('spec')) document.getElementById('f-spec').value = p.get('spec');
+  }
+
+  function reinitialiser() {
+    document.getElementById('q').value = '';
+    ['f-spec', 'f-langue', 'f-type', 'f-acces'].forEach(function (id) { document.getElementById(id).value = ''; });
+    rendre();
+    document.getElementById('q').focus();
+  }
+
+  document.getElementById('q').addEventListener('input', rendre);
+  ['f-spec', 'f-langue', 'f-type', 'f-acces'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', rendre);
+  });
+  document.getElementById('reset').addEventListener('click', reinitialiser);
+
+  fetch('/bibliotheque/ressources.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (json) {
+      data = json.ressources || [];
+      var specs = Object.keys(SPEC).filter(function (k) {
+        return data.some(function (r) { return r.specialites.indexOf(k) !== -1; });
+      });
+      document.getElementById('n-total').textContent = data.length + ' ressources · ' + specs.length + ' spécialités';
+      remplirSpecialites();
+      appliquerUrl();
+      rendre();
+    })
+    .catch(function () {
+      document.getElementById('n-total').textContent = '';
+      document.getElementById('compte').textContent = 'Le catalogue n\'a pas pu être chargé. Réessayez plus tard.';
+    });
+})();
+</script>
+</body>
+</html>

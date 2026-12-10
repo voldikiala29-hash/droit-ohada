@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1260174502002838" crossorigin="anonymous"></script>
+<script>(adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;</script>
 <style>
 :root{
   --bg:#F6F8F9; --surface:#FFFFFF; --surface-2:#F1F5F5; --surface-3:#E8EFEE;
@@ -73,10 +74,11 @@ a:hover{color:var(--accent-2);}
 <div class="wrap">
   <div class="card">
     <h1>Politique de confidentialité</h1>
-    <p class="muted">Mise à jour : 28 octobre 2026</p>
+    <p class="muted">Mise à jour : 10 décembre 2026</p>
   </div>
 
   <div class="card">
+    <p>Responsable du traitement : Salle de Garde, plateforme médicale indépendante composée de plusieurs médecins. Coordonnées sur la <a href="/contact.html">page Contact</a>.</p>
     <h2>1. Données collectées</h2>
     <p>Salle de Garde collecte les données suivantes :</p>
     <ul>
@@ -90,19 +92,17 @@ a:hover{color:var(--accent-2);}
     <h2>2. Services tiers</h2>
     <ul>
       <li><strong>Firebase (Google) :</strong> Stockage de votre compte, authentification et données de progression</li>
-      <li><strong>Cloudflare Workers AI :</strong> Traitement de vos questions pour générer les réponses du patient</li>
-      <li><strong>Google AdSense :</strong> Affichage de publicités personnalisées (cookies et données de comportement)</li>
+      <li><strong>Cloudflare (Workers et Workers AI) :</strong> Traitement de vos questions pour générer les réponses du patient virtuel</li>
+      <li><strong>Google AdSense :</strong> Affichage de publicités non personnalisées (cookies nécessaires à la diffusion, à la limitation de fréquence et à la lutte contre la fraude)</li>
     </ul>
   </div>
 
   <div class="card">
     <h2>3. Google AdSense et publicités</h2>
-    <p>Nous utilisons Google AdSense pour afficher des publicités. Google et ses partenaires :</p>
-    <ul>
-      <li>Utilisent vos cookies et données de navigation pour personnaliser les annonces</li>
-      <li>Peuvent partager vos données avec d'autres partenaires publicitaires</li>
-    </ul>
-    <p>Vous pouvez contrôler vos préférences de publicités à tout moment : <a href="https://adssettings.google.com" target="_blank">Google Ads Settings</a></p>
+    <p>Ce site utilise Google AdSense pour afficher des publicités <strong>non personnalisées</strong>. Les pages demandent explicitement à Google de ne pas personnaliser les annonces (paramètre requestNonPersonalizedAds). Les annonces ne sont donc pas choisies à partir de votre historique de navigation sur ce site.</p>
+    <p>Pour diffuser et mesurer ces annonces, Google peut utiliser des cookies et des identifiants pour la limitation de fréquence, la mesure agrégée et la lutte contre la fraude. Ces cookies relèvent de Google : voir la <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">politique de Google</a>.</p>
+    <p><strong>Limite connue :</strong> nous n'utilisons pas, à ce stade, de plateforme de gestion du consentement certifiée par Google (TCF). Pour les visiteurs de l'Espace économique européen, du Royaume-Uni et de la Suisse, Google exige ce type de plateforme pour la publicité personnalisée ; ce site ne la sert donc pas, mais le consentement à l'utilisation de cookies non essentiels n'est pas recueilli sur ce site. Ce point est en cours de traitement.</p>
+    <p>Le bandeau affiché sur le site est une information. Il ne conserve aucun choix : sa fermeture n'est mémorisée que pendant la session de navigation (stockage de session du navigateur, effacé à la fermeture de l'onglet).</p>
   </div>
 
   <div class="card">
@@ -124,7 +124,7 @@ a:hover{color:var(--accent-2);}
 
   <div class="card">
     <h2>6. Sécurité</h2>
-    <p>Nous utilisons des connexions sécurisées (HTTPS) et des services cloud conformes aux standards de sécurité. Vos données sont chiffrées en transit et au repos.</p>
+    <p>Le site est servi en HTTPS. Les services Firebase et Cloudflare que nous utilisons appliquent leurs propres mesures de sécurité, décrites dans leur documentation.</p>
   </div>
 
   <div class="card">
@@ -142,5 +142,6 @@ a:hover{color:var(--accent-2);}
   <p><a href="/a-propos.html">À propos</a> • <a href="/contact.html">Contact</a> • <a href="/politique-confidentialite.html">Confidentialité</a></p>
 </footer>
 
+<script src="/assets/consent.js" defer></script>
 </body>
 </html>
