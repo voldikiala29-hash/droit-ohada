@@ -1,52 +1,46 @@
-/* Salle de Garde — bandeau d'information sur les cookies et la publicité.
+/* Salle de Garde — information sur la publicité.
  *
- * Ce script enregistre le choix du visiteur (accepter / refuser les publicités personnalisées)
- * dans localStorage et l'expose dans window.SDG_CONSENT pour un usage ultérieur.
+ * Le site ne sert que des publicités Google AdSense NON personnalisées : les pages
+ * activent requestNonPersonalizedAds=1 (voir la balise inline placée après le chargement
+ * d'adsbygoogle.js). Ce script n'enregistre aucun choix et ne gère aucun consentement.
  *
- * NOTE : il ne remplace pas un CMP certifié. Pour les visiteurs de l'Espace économique européen,
- * du Royaume-Uni et de la Suisse, le consentement doit être géré par le CMP Google (Funding Choices /
- * « Messages de consentement ») configuré dans le compte AdSense. Ce bandeau ne doit pas être retiré
- * après configuration du CMP sans vérifier le comportement obtenu.
+ * Ce site n'utilise pas de CMP certifié par Google (TCF). Ce bandeau est une information,
+ * pas un mécanisme de consentement. Pour les visiteurs de l'EEE, du Royaume-Uni et de la
+ * Suisse, la publicité personnalisée exige un CMP certifié : elle n'est donc pas servie.
+ * La fermeture du bandeau est conservée pour la session seulement (sessionStorage).
  */
 (function () {
-  var KEY = "sdg_consent_v1";
+  var KEY = "sdg_notice_session";
 
-  function read() {
-    try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+  function dismissed() {
+    try { return window.sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; }
   }
-  function write(value) {
-    try { window.localStorage.setItem(KEY, value); } catch (e) { /* stockage indisponible : on continue */ }
+  function remember() {
+    try { window.sessionStorage.setItem(KEY, "1"); } catch (e) { /* stockage indisponible */ }
   }
-
-  var stored = read();
-  window.SDG_CONSENT = { ads: stored === "accepte" ? "accepte" : (stored === "refuse" ? "refuse" : "inconnu") };
 
   function render() {
     var box = document.createElement("div");
     box.className = "consent";
     box.setAttribute("role", "region");
-    box.setAttribute("aria-label", "Information sur les cookies");
+    box.setAttribute("aria-label", "Information sur la publicité");
     box.innerHTML =
       '<div class="wrap">' +
-      '<p>Ce site utilise des cookies pour son fonctionnement et affiche des publicités Google AdSense. ' +
-      'Vous pouvez accepter les publicités personnalisées ou les refuser. ' +
+      '<p>Ce site affiche des publicités Google AdSense non personnalisées. ' +
+      'Google peut utiliser des cookies pour diffuser ces annonces, mesurer leur affichage et lutter contre la fraude. ' +
       '<a href="/politique-confidentialite.html">En savoir plus</a>.</p>' +
-      '<div>' +
-      '<button type="button" class="secondary" data-choix="refuse">Refuser</button> ' +
-      '<button type="button" data-choix="accepte">Accepter</button>' +
-      '</div></div>';
+      '<div><button type="button" data-action="fermer">J\'ai compris</button></div>' +
+      '</div>';
     box.addEventListener("click", function (ev) {
-      var btn = ev.target.closest && ev.target.closest("button[data-choix]");
+      var btn = ev.target.closest && ev.target.closest("button[data-action]");
       if (!btn) return;
-      var choix = btn.getAttribute("data-choix");
-      write(choix);
-      window.SDG_CONSENT = { ads: choix };
+      remember();
       box.hidden = true;
     });
     document.body.appendChild(box);
   }
 
-  if (stored === null) {
+  if (!dismissed()) {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", render);
     } else {
