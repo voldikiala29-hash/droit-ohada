@@ -719,6 +719,21 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
 @media (min-width:701px){
   .ld-top .ld-links{gap:18px;padding:4px 18px}
 }
+/* En-tête épuré : fond blanc uni, liens posés directement sur le fond (sans bulle ni conteneur) */
+.ld-top{background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none}
+.ld-top .ld-links{background:none;border:0;border-radius:0;padding:0;gap:26px;font-size:.9rem;font-weight:500}
+.ld-top .ld-links a{position:relative;color:var(--muted)}
+.ld-top .ld-links a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;border-radius:2px;background:#0d9488;transform:scaleX(0);transition:transform .2s ease}
+.ld-top .ld-links a[aria-current="true"]{color:var(--fg)}
+.ld-top .ld-links a[aria-current="true"]::after{transform:scaleX(1)}
+@media (max-width:700px){
+  .ld-top .ld-links{justify-content:space-between;flex-wrap:nowrap;gap:6px;font-size:.8rem}
+  .ld-top .ld-links a{min-height:40px;padding:0;white-space:nowrap}
+}
+@media (max-width:380px){
+  .ld-top .ld-links{gap:4px;font-size:.75rem}
+}
+@media (prefers-reduced-motion:reduce){.ld-top .ld-links a::after{transition:none}}
 </style>
 </head>
 <body>
@@ -2807,6 +2822,24 @@ showLanding();
   });
   window.addEventListener("appinstalled", function(){ box.style.display="none"; });
   if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
+})();
+</script>
+<script>
+/* Lien actif de l'en-tête (Accueil / Fonctionnalités / Comment ça marche) : indicateur turquoise selon la section visible */
+(function(){
+  var links=document.querySelectorAll('.ld-top .ld-links a[href^="#"]');
+  if(!('IntersectionObserver' in window)||!links.length)return;
+  var map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      links.forEach(function(a){a.removeAttribute('aria-current');});
+      var a=map[e.target.id];
+      if(a)a.setAttribute('aria-current','true');
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
 })();
 </script>
 </body>
