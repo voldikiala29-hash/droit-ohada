@@ -320,6 +320,45 @@ textarea{ resize:vertical; min-height:96px; line-height:1.6; }
 .ld-photo-main img{aspect-ratio:auto;height:100%;min-height:260px;object-position:50% 35%}
 .ld-photo figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);color:#0E1E22;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
 @media (max-width:700px){.ld-ecg{height:120px}.ld-photos-grid{grid-template-columns:1fr 1fr;gap:10px}.ld-photo-main{grid-column:1/3;grid-row:auto}.ld-photo-main img{aspect-ratio:16/10;height:auto;min-height:0}.ld-photo img{aspect-ratio:4/3}.ld-photo figcaption{font-size:12px;left:8px;bottom:8px;padding:3px 8px}}
+/* ===== Refonte accueil : hero à deux colonnes, bande ECG, blocs photo, CTA final ===== */
+.ld-hero{padding:56px 0 64px}
+.ld-hero .ld-hero-grid{grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.ld-hero-copy,.ld-hero-visual{min-width:0}
+.ld-hero-visual{position:relative}
+.ld-hero-photo{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:5/4;border:1px solid var(--line-2);box-shadow:var(--shadow-sm);background:#e6f4f1}
+.ld-hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ld-hero .ld-sim{position:relative;margin:-56px 0 0 -40px;width:min(440px,calc(100% + 40px))}
+.ld-ecg-band{position:relative;height:0;z-index:1;pointer-events:none}
+.ld-ecg-band .ld-ecg{top:-64px;bottom:auto;height:120px}
+.ld-stats{margin-top:56px}
+.kpi-ico,.kpi .ico-svg{display:block;margin:0 auto 6px;width:24px;height:24px;color:var(--accent)}
+.ld-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.ld-grid4 .ld-card h3{font-size:1rem}
+.ld-grid4 .ld-card p{font-size:.92rem}
+.ld-cta-final{position:relative;overflow:hidden;background:#123047;color:#fff;padding:72px 0;text-align:center}
+.ld-cta-final .ld-h2{color:#fff;max-width:24ch;margin:0 auto 26px}
+.ld-cta-final .ld-wrap{position:relative;z-index:1}
+.ld-ecg-static{position:absolute;left:0;bottom:0;width:100%;height:120px;opacity:.22;pointer-events:none}
+.ld-ecg-static path{fill:none;stroke:#2dd4bf;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ld-btn-light{background:#fff;color:#123047}
+.ld-btn-light:hover{background:#e6f4f1}
+@media (max-width:1100px){.ld-grid4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){
+  .ld-top .ld-wrap{flex-wrap:wrap;padding-block:8px;row-gap:6px}
+  .ld-top .ld-links{display:flex;order:3;width:100%;justify-content:space-between;gap:6px;font-size:.84rem}
+  .ld-top .ld-links a{min-height:40px;padding:0 4px}
+  .ld-hero .ld-hero-grid{grid-template-columns:1fr;gap:28px}
+  .ld-hero-photo{display:none}
+  .ld-hero .ld-sim{margin:0;width:100%}
+  .ld-stats{margin-top:40px}
+  .ld-stats .ld-wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ld-photos-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ld-photo{min-width:0}
+  .ld-photo img{max-width:100%}
+  .ld-hero .ld-hero-grid{grid-template-columns:minmax(0,1fr)}
+  .ld-grid4{grid-template-columns:minmax(0,1fr);gap:12px}
+  .ld-cta-final{padding:56px 0}
+}
 .ld-holo{display:flex;justify-content:center;margin-bottom:12px}
 .ld-holo img{width:100%;max-width:360px;height:auto;display:block;will-change:transform;filter:drop-shadow(0 0 18px rgba(45,212,191,.25))}
 /* ===== Entrées au scroll (activées par JS, seulement si pas prefers-reduced-motion) ===== */
@@ -659,6 +698,18 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
 </style>
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1260174502002838" crossorigin="anonymous"></script>
+<style>
+/* Surcharges mobiles de la refonte accueil (fin de feuille pour primer sur les règles antérieures) */
+@media (max-width:700px){
+  .ld-top .ld-links{gap:0 14px;font-size:.84rem;flex-wrap:wrap;justify-content:center;overflow:visible}
+  .ld-top .ld-links a{padding:0 4px;min-height:40px}
+  .ld-stats .ld-wrap{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .ld-grid4{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (min-width:701px){
+  .ld-top .ld-links{gap:18px;padding:4px 18px}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -697,70 +748,71 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
         <svg class="ecg" viewBox="0 0 40 20" aria-hidden="true"><polyline points="0,11 9,11 12,4 16,17 20,2 24,11 40,11"/></svg>
         <span>Salle de Garde</span>
       </div>
-      <div class="ld-links"><a href="#features">Fonctionnalités</a><a href="#how">Comment ça marche</a></div>
+      <nav class="ld-links" aria-label="Navigation principale"><a href="#top">Accueil</a><a href="#features">Fonctionnalités</a><a href="#how">Comment ça marche</a><a href="a-propos.html">À propos</a></nav>
       <button class="btn" type="button" onclick="showAuth()">Se connecter</button>
     </div>
   </header>
 
-  <section class="ld-hero">
-    <svg class="ld-ecg" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 70 H300 L325 70 L340 25 L360 115 L378 50 L392 70 H600 L625 70 L640 18 L662 122 L680 52 L694 70 H1000"/></svg>
-    <div class="ld-wrap">
-      <div>
+  <section class="ld-hero" id="top">
+    <div class="ld-wrap ld-hero-grid">
+      <div class="ld-hero-copy">
         <span class="ld-badge"><svg class="ecg" viewBox="0 0 40 20" aria-hidden="true" style="width:26px;height:14px;vertical-align:-2px;margin-right:6px"><polyline points="0,11 9,11 12,4 16,17 20,2 24,11 40,11"/></svg><span id="ld-count">302</span> CAS CLINIQUES • FRANCOPHONE</span>
         <h1 class="ld-h1">Deviens le médecin que <span>l'Afrique attend.</span></h1>
         <p class="ld-lead">Salle de Garde est le simulateur de patient virtuel pensé pour les étudiants en médecine francophones. Un vrai patient qui parle avec ses mots, comprend tes fautes, et ne te donne jamais le diagnostic.</p>
         <div class="ld-cta">
           <button class="btn" type="button" onclick="showAuth()">Commencer gratuitement →</button>
-          <a class="btn ghost" href="#features">Voir comment ça marche</a>
+          <a class="btn ghost" href="#how">Voir comment ça marche</a>
         </div>
         <div class="ld-install" id="ld-install" style="display:none">
           <button class="btn ghost" type="button" id="btn-install"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-download"/></svg> Installer l'application sur mon appareil</button>
           <p class="small muted" id="ld-install-ios" style="display:none;margin-top:8px">Sur iPhone : touche Partager (□↑) puis « Sur l'écran d'accueil ».</p>
         </div>
       </div>
-      <div class="ld-sim" aria-label="Exemple de consultation">
-        <div class="ld-sim-head"><span class="ld-dot"></span><span class="ld-dot g"></span><span>Consultation en cours</span></div>
-        <div class="ld-chat" id="ld-chat">
-          <div class="bubble p step"><span class="who">Patient</span>Docteur, je me sens très faible, j'ai de la fièvre depuis hier et je n'arrive plus à manger…</div>
-          <div class="bubble d step"><span class="who" style="color:rgba(255,255,255,.8)">Toi</span>Quelle est la plainte ? Depuis quand ? Antécédents ?</div>
-          <div class="bubble p typing step"><span class="dots"><i></i><i></i><i></i></span><small>Patient écrit…</small></div>
-          <div class="bubble p step"><span class="who">Patient</span>Depuis 4 jours, avec des frissons le soir. Pas d'antécédent particulier.</div>
+      <div class="ld-hero-visual">
+        <figure class="ld-hero-photo"><picture><source type="image/webp" srcset="images/accueil/accueil-hero-auscultation-480.webp 480w, images/accueil/accueil-hero-auscultation-960.webp 960w" sizes="(max-width:1100px) 45vw, 480px"><img src="images/accueil/accueil-hero-auscultation-960.webp" width="960" height="640" fetchpriority="high" decoding="async" alt="Médecin qui ausculte un patient allongé dans une chambre d’hôpital"></picture></figure>
+        <div class="ld-sim" aria-label="Exemple de consultation">
+          <div class="ld-sim-head"><span class="ld-dot"></span><span class="ld-dot g"></span><span>Consultation en cours</span></div>
+          <div class="ld-chat" id="ld-chat">
+            <div class="bubble p step"><span class="who">Patient</span>Docteur, je me sens très faible, j'ai de la fièvre depuis hier et je n'arrive plus à manger…</div>
+            <div class="bubble d step"><span class="who" style="color:rgba(255,255,255,.8)">Toi</span>Quelle est la plainte ? Depuis quand ? Antécédents ?</div>
+            <div class="bubble p typing step"><span class="dots"><i></i><i></i><i></i></span><small>Patient écrit…</small></div>
+            <div class="bubble p step"><span class="who">Patient</span>Depuis 4 jours, avec des frissons le soir. Pas d'antécédent particulier.</div>
+          </div>
+          <div class="ld-tags"><span class="ld-tag">✓ Tolère les fautes</span><span class="ld-tag">✓ Comprend les fautes</span><span class="ld-tag">✓ Jamais de diagnostic</span></div>
         </div>
-        <div class="ld-tags"><span class="ld-tag">✓ Tolère les fautes</span><span class="ld-tag">✓ Comprend les fautes</span><span class="ld-tag">✓ Jamais de diagnostic</span></div>
       </div>
     </div>
   </section>
 
-  <section class="ld-stats">
+  <div class="ld-ecg-band" aria-hidden="true"><svg class="ld-ecg" viewBox="0 0 1000 140" preserveAspectRatio="none"><path pathLength="1" d="M0 70 H300 L325 70 L340 25 L360 115 L378 50 L392 70 H600 L625 70 L640 18 L662 122 L680 52 L694 70 H1000"/></svg></div>
+
+  <section class="ld-stats" aria-label="Chiffres clés">
     <div class="ld-wrap">
-      <div class="kpi"><b id="ld-n2">302</b><span>cas cliniques</span></div>
-      <div class="kpi"><b id="ld-n3">4</b><span>services de garde</span></div>
-      <div class="kpi"><b id="ld-n4">6</b><span>compétences évaluées</span></div>
-      <div class="kpi"><b>0 $</b><span>gratuit pour les étudiants</span></div>
+      <div class="kpi"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-stetho"/></svg><b id="ld-n2">302</b><span>cas cliniques</span></div>
+      <div class="kpi"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-target"/></svg><b id="ld-n3">4</b><span>services de garde</span></div>
+      <div class="kpi"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-brain"/></svg><b id="ld-n4">6</b><span>compétences évaluées</span></div>
+      <div class="kpi"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-sprout"/></svg><b>0 $</b><span>gratuit pour les étudiants</span></div>
     </div>
   </section>
 
   <section class="ld-photos" aria-label="Consultations en images">
     <div class="ld-wrap ld-photos-head"><p class="ld-eyebrow">Au chevet du patient</p><h2 class="ld-h2">Examiner, écouter, raisonner.</h2></div>
     <div class="ld-wrap ld-photos-grid">
-      <figure class="ld-photo ld-photo-main"><picture><source type="image/webp" srcset="images/accueil/accueil-consultation-auscultation-480.webp 480w, images/accueil/accueil-consultation-auscultation-960.webp 960w" sizes="(max-width:700px) 100vw, 40vw"><img src="images/accueil/accueil-consultation-auscultation-960.webp" width="960" height="640" loading="lazy" decoding="async" alt="Médecin en consultation qui ausculte le thorax d’un patient âgé assis"></picture><figcaption>Auscultation en consultation</figcaption></figure>
-      <figure class="ld-photo"><picture><source type="image/webp" srcset="images/accueil/accueil-pediatrie-480.webp 480w, images/accueil/accueil-pediatrie-960.webp 960w" sizes="(max-width:700px) 100vw, 40vw"><img src="images/accueil/accueil-pediatrie-960.webp" width="960" height="669" loading="lazy" decoding="async" alt="Médecin examinant une fillette en consultation pédiatrique"></picture><figcaption>Consultation pédiatrique</figcaption></figure>
+      <figure class="ld-photo ld-photo-main"><picture><source type="image/webp" srcset="images/accueil/accueil-consultation-auscultation-480.webp 480w, images/accueil/accueil-consultation-auscultation-960.webp 960w" sizes="(max-width:700px) 100vw, 40vw"><img src="images/accueil/accueil-consultation-auscultation-960.webp" width="960" height="640" loading="lazy" decoding="async" alt="Médecin en consultation qui ausculte le thorax d’un patient âgé assis"></picture><figcaption>Consultation médicale</figcaption></figure>
+      <figure class="ld-photo"><picture><source type="image/webp" srcset="images/accueil/accueil-pediatrie-480.webp 480w, images/accueil/accueil-pediatrie-960.webp 960w" sizes="(max-width:700px) 100vw, 40vw"><img src="images/accueil/accueil-pediatrie-960.webp" width="960" height="669" loading="lazy" decoding="async" alt="Médecin examinant une fillette en consultation pédiatrique"></picture><figcaption>Pédiatrie</figcaption></figure>
       <figure class="ld-photo"><picture><source type="image/webp" srcset="images/accueil/accueil-examen-clinique-480.webp 480w, images/accueil/accueil-examen-clinique-960.webp 960w" sizes="(max-width:700px) 100vw, 40vw"><img src="images/accueil/accueil-examen-clinique-960.webp" width="960" height="640" loading="lazy" decoding="async" alt="Prise de la tension artérielle d’un patient âgé au lit"></picture><figcaption>Examen clinique</figcaption></figure>
     </div>
   </section>
 
   <section class="ld-sec" id="features">
     <div class="ld-wrap">
-      <p class="ld-eyebrow">Pourquoi Salle de Garde</p>
+      <p class="ld-eyebrow">Pourquoi Salle de Garde ?</p>
       <h2 class="ld-h2">Un vrai patient, pas un QCM.</h2>
-      <p class="ld-sub">Tu interroges, tu examines, tu demandes tes examens, tu conclus. Comme en garde, avec une évaluation mesurable à la fin.</p>
-      <div class="ld-grid3">
-        <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-voice"/></svg></div><h3>Un patient qui parle vraiment</h3><p>Écris librement ce que tu demanderais en consultation. Le patient répond avec ses propres mots, jamais avec une liste de choix.</p></article>
-        <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-brain"/></svg></div><h3>Il te comprend toujours</h3><p>« pleinte », « atcd », « fievre », « pipi »… Fautes et abréviations passent, et il ne répond jamais « je ne comprends pas ».</p></article>
-        <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></div><h3>Jamais de diagnostic donné</h3><p>Comme en vrai, il décrit ses symptômes. Le diagnostic, c'est à toi de le trouver.</p></article>
-        <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-stetho"/></svg></div><h3>Anamnèse et examen structurés</h3><p>Une frise d'anamnèse qui se complète au fil de tes questions, des constantes, et une grille d'examen clinique par appareil.</p></article>
-        <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg></div><h3>Des résultats mesurables</h3><p>Score sur 100, temps, examens demandés et utiles, courbe de progression : tu vois où tu progresses et où tu perds des points.</p></article>
-        <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></div><h3>Sur téléphone, sauvegardé</h3><p>Aucune installation. Connecte-toi avec Google : ta progression te suit sur tous tes appareils.</p></article>
+      <div class="ld-grid4">
+        <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-stetho"/></svg></div><h3>Un simulateur réaliste</h3><p>Un vrai patient qui parle avec ses mots, comprend tes fautes et ne te donne jamais le diagnostic.</p></article>
+        <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-brain"/></svg></div><h3>Un apprentissage actif</h3><p>Tu interroges, examines, demandes tes examens, puis conclus. Ton évaluation montre ce que tu as manqué.</p></article>
+        <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></div><h3>Accessible à tous</h3><p>100 % gratuit pour les étudiants, sur téléphone comme sur ordinateur, sans rien installer.</p></article>
+        <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></div><h3>Une médecine africaine</h3><p>Une plateforme pensée pour les étudiants francophones et pour les réalités de la pratique en Afrique.</p></article>
       </div>
     </div>
   </section>
@@ -778,11 +830,11 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
     </div>
   </section>
 
-  <section class="ld-final">
+  <section class="ld-cta-final">
+    <svg class="ld-ecg-static" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 H300 L325 70 L340 25 L360 115 L378 50 L392 70 H600 L625 70 L640 18 L662 122 L680 52 L694 70 H1000"/></svg>
     <div class="ld-wrap">
-      <h2 class="ld-h2">Prêt pour ta première garde ?</h2>
-      <p>Crée ton compte gratuit et reçois ton premier patient en moins d'une minute.</p>
-      <button class="btn" type="button" onclick="showAuth()">Commencer maintenant →</button>
+      <h2 class="ld-h2">Rejoins dès aujourd’hui les étudiants qui se forment avec Salle de Garde !</h2>
+      <button class="btn ld-btn-light" type="button" onclick="showAuth()">Commencer maintenant →</button>
     </div>
   </section>
   <footer class="ld-foot"><div class="ld-wrap">Salle de Garde • Fait pour les étudiants en médecine francophones • 2026 • <a href="a-propos.html" style="color:inherit">À propos</a> • <a href="contact.html" style="color:inherit">Contact</a> • <a href="politique-confidentialite.html" style="color:inherit">Confidentialité</a> • <a href="conditions-utilisation.html" style="color:inherit">Conditions d'utilisation</a></div></footer>
