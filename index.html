@@ -2435,11 +2435,13 @@ function caseView(){
   return root;
 }
 function nextStage(){S.stage=Math.min(3,S.stage+1);S.maxStage=Math.max(S.maxStage,S.stage);save(KEY,S);render();window.scrollTo(0,0);}
+// Passage à l'étape suivante : une séquence publicitaire peut précéder l'action (sans fournisseur, exécution immédiate)
+function runAfterAd(fn){ if(window.SDGAds){ window.SDGAds.run(fn); } else { fn(); } }
 function prevStage(){S.stage=Math.max(0,S.stage-1);save(KEY,S);render();window.scrollTo(0,0);}
 function navRow(next){
   return h("div",{class:"row between"},
     S.stage>0?h("button",{class:"btn ghost",type:"button",disabled:busy,onclick:prevStage},"← Retour"):h("span"),
-    next?h("button",{class:"btn ghost",type:"button",disabled:busy,onclick:nextStage},next+" →"):null);
+    next?h("button",{class:"btn ghost",type:"button",disabled:busy,onclick:function(){runAfterAd(nextStage);}},next+" →"):null);
 }
 function composer(id,key,placeholder,label,onSend,chips){
   var ta=h("textarea",{id:id,rows:"3",placeholder:placeholder,disabled:busy,
@@ -2941,5 +2943,6 @@ showLanding();
     .catch(function(){ /* aucun nombre ni contenu de remplacement : le texte générique reste */ });
 })();
 </script>
+<script src="assets/sdg-ads.js" defer></script>
 </body>
 </html>
