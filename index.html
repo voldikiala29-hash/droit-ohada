@@ -727,13 +727,36 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
 .ld-top .ld-links a[aria-current="true"]{color:var(--fg)}
 .ld-top .ld-links a[aria-current="true"]::after{transform:scaleX(1)}
 @media (max-width:700px){
-  .ld-top .ld-links{justify-content:space-between;flex-wrap:nowrap;gap:6px;font-size:.8rem}
+  .ld-top .ld-links{justify-content:center;flex-wrap:wrap;row-gap:2px;gap:4px 16px;font-size:.8rem}
   .ld-top .ld-links a{min-height:40px;padding:0;white-space:nowrap}
 }
 @media (max-width:380px){
-  .ld-top .ld-links{gap:4px;font-size:.75rem}
+  .ld-top .ld-links{gap:4px 10px;font-size:.75rem}
 }
 @media (prefers-reduced-motion:reduce){.ld-top .ld-links a::after{transition:none}}
+/* Section bibliothèque (accueil) */
+.ld-library{padding:56px 0 24px}
+.ld-lib-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.ld-lib-copy .ld-h2{margin:0 0 14px}
+.ld-lib-lead{margin:0 0 24px}
+.ld-lib-points{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:18px}
+.ld-lib-points li{display:flex;gap:14px;align-items:flex-start}
+.ld-lib-ico{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--accent-soft-2);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.ld-lib-ico .ico-svg{width:20px;height:20px}
+.ld-lib-points strong{display:block;color:var(--fg);font-weight:700;margin-bottom:2px}
+.ld-lib-points li > div > span{display:block;color:var(--ld-muted);font-size:.95rem;line-height:1.55}
+.ld-lib-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ld-lib-chips a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--accent-2);font:600 .85rem var(--f-body);text-decoration:none}
+.ld-lib-chips a:hover{border-color:var(--accent);background:var(--accent-soft-2)}
+.ld-library a:focus-visible{outline:3px solid #0d9488;outline-offset:2px}
+.ld-lib-preview{display:grid;gap:12px}
+.ld-lib-item{display:block;background:var(--surface);border:1px solid var(--line-2);border-left:4px solid #0d9488;border-radius:var(--radius-lg);padding:18px 20px;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);transition:box-shadow .2s}
+.ld-lib-item:hover{box-shadow:var(--shadow-md)}
+.ld-lib-type{display:block;font:600 .75rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2)}
+.ld-lib-item h3{font:700 1rem/1.35 var(--f-display);margin:6px 0 4px;color:var(--fg)}
+.ld-lib-item p{margin:0;font-size:.9rem;color:var(--ld-muted)}
+@media (max-width:820px){.ld-lib-grid{grid-template-columns:1fr;gap:28px}}
+@media (max-width:700px){.ld-library{padding:40px 0 16px}.ld-lib-copy .btn{width:100%;justify-content:center}}
 :root{--ld-muted:#4B6669;--ld-tag:#065F46;--ld-badge:#0D5F59}
 :root[data-theme="light"]{--ld-muted:#4B6669;--ld-tag:#065F46;--ld-badge:#0D5F59}
 :root[data-theme="dark"]{--ld-muted:#8AA9AD;--ld-tag:#34D399;--ld-badge:#5EEAD4}
@@ -785,7 +808,7 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
         <svg class="ecg" viewBox="0 0 40 20" aria-hidden="true"><polyline points="0,11 9,11 12,4 16,17 20,2 24,11 40,11"/></svg>
         <span>Salle de Garde</span>
       </div>
-      <nav class="ld-links" aria-label="Navigation principale"><a href="#top">Accueil</a><a href="#features">Fonctionnalités</a><a href="#how">Comment ça marche</a><a href="a-propos.html">À propos</a></nav>
+      <nav class="ld-links" aria-label="Navigation principale"><a href="#top">Accueil</a><a href="#features">Fonctionnalités</a><a href="bibliotheque/">Bibliothèque</a><a href="#how">Comment ça marche</a><a href="a-propos.html">À propos</a></nav>
       <button class="btn" type="button" onclick="showAuth()">Se connecter</button>
     </div>
   </header>
@@ -864,6 +887,27 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
         <article class="ld-card"><div class="ld-step-n">2</div><h3>Mène la consultation</h3><p>Interroge, examine, demande tes examens complémentaires, puis donne ton diagnostic et ta conduite à tenir.</p></article>
         <article class="ld-card"><div class="ld-step-n">3</div><h3>Reçois ton feedback</h3><p>Une note sur 100, ce qui était juste, ce que tu as manqué, les pièges classiques et les notions à réviser.</p></article>
       </div>
+    </div>
+  </section>
+
+  <section class="ld-library" id="bibliotheque" aria-labelledby="ld-lib-titre">
+    <div class="ld-wrap ld-lib-grid">
+      <div class="ld-lib-copy">
+        <p class="ld-eyebrow">Bibliothèque médicale</p>
+        <h2 class="ld-h2" id="ld-lib-titre">Ta bibliothèque médicale, toujours à portée de main.</h2>
+        <p class="ld-sub ld-lib-lead">Retrouve des ressources médicales sélectionnées pour approfondir tes connaissances, réviser et progresser dans ta formation.</p>
+        <ul class="ld-lib-points">
+          <li><span class="ld-lib-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span>
+            <div><strong>Une sélection de ressources</strong><span id="ld-lib-compte">Livres, cours, guides et recommandations en libre accès, avec le lien vers chaque page officielle.</span></div></li>
+          <li><span class="ld-lib-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-stetho"/></svg></span>
+            <div><strong>Des articles et des ressources par spécialité</strong><span>Articles de formation avec dates de mise à jour et références, classés par spécialité.</span>
+              <span class="ld-lib-chips" id="ld-lib-chips"></span></div></li>
+          <li><span class="ld-lib-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span>
+            <div><strong>Une consultation simple</strong><span>Recherche par mot-clé, filtres par langue, type de document ou spécialité, sur téléphone comme sur ordinateur.</span></div></li>
+        </ul>
+        <a class="btn" href="bibliotheque/">Explorer la bibliothèque →</a>
+      </div>
+      <div class="ld-lib-preview" id="ld-lib-preview" aria-label="Aperçu de quelques ressources"></div>
     </div>
   </section>
 
@@ -2852,6 +2896,49 @@ showLanding();
     });
   },{rootMargin:'-45% 0px -50% 0px'});
   Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+})();
+</script>
+<script>
+/* Bibliothèque (accueil) : lit le catalogue réel ; sans données, le texte générique reste affiché */
+(function(){
+  var SPEC={anatomie:'Anatomie',physiologie:'Physiologie',semiologie:'Sémiologie médicale',
+    'medecine-interne':'Médecine interne',cardiologie:'Cardiologie',nephrologie:'Néphrologie',
+    pediatrie:'Pédiatrie','gyneco-obstetrique':'Gynéco-obstétrique',chirurgie:'Chirurgie',
+    anesthesie:'Anesthésie-réanimation',urgences:'Urgences médicales',infectiologie:'Infectiologie',
+    'sante-publique':'Santé publique',pharmacologie:'Pharmacologie'};
+  var TYPE={guide:'Guide',livre:'Livre',cours:'Cours',recommandation:'Recommandation'};
+  var LANG={fr:'Français',en:'Anglais'};
+  var compte=document.getElementById('ld-lib-compte'), chips=document.getElementById('ld-lib-chips'), prev=document.getElementById('ld-lib-preview');
+  if(!compte||!chips||!prev||!window.fetch)return;
+  fetch('bibliotheque/ressources.json',{cache:'no-cache'})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+    .then(function(json){
+      var data=json.ressources||[], counts={};
+      data.forEach(function(r){(r.specialites||[]).forEach(function(s){counts[s]=(counts[s]||0)+1;});});
+      var keys=Object.keys(counts).filter(function(k){return SPEC[k];})
+        .sort(function(a,b){return counts[b]-counts[a]||SPEC[a].localeCompare(SPEC[b]);});
+      if(data.length){
+        compte.textContent=data.length+' ressources dans '+keys.length+' spécialités : livres, cours, guides et recommandations.';
+      }
+      keys.slice(0,6).forEach(function(k){
+        var a=document.createElement('a');
+        a.href='bibliotheque/ressources/?spec='+encodeURIComponent(k);
+        a.textContent=SPEC[k];
+        chips.appendChild(a);
+      });
+      data.slice(0,3).forEach(function(r){
+        var a=document.createElement('a');
+        a.className='ld-lib-item';
+        a.href='bibliotheque/ressources/';
+        var t=document.createElement('span');t.className='ld-lib-type';
+        t.textContent=(TYPE[r.type]||r.type||'Ressource')+' · '+(LANG[r.langue]||r.langue||'');
+        var h=document.createElement('h3');h.textContent=r.titre||'';
+        var p=document.createElement('p');p.textContent=r.auteur||'';
+        a.appendChild(t);a.appendChild(h);a.appendChild(p);
+        prev.appendChild(a);
+      });
+    })
+    .catch(function(){ /* aucun nombre ni contenu de remplacement : le texte générique reste */ });
 })();
 </script>
 </body>
