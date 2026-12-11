@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliothèque médicale | Salle de Garde</title>
+<meta name="description" content="Bibliothèque médicale gratuite pour étudiants francophones : articles originaux organisés par spécialité, avec dates de mise à jour et références.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://salledegarde.online/bibliotheque/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bibliothèque médicale | Salle de Garde">
+<meta property="og:description" content="Articles de formation médicale organisés par spécialité, pour étudiants francophones.">
+<meta property="og:url" content="https://salledegarde.online/bibliotheque/">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .ressources-spec { list-style: none; padding: 0; margin: 12px 0 8px; display: grid; gap: 8px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .ressources-spec { grid-template-columns: 1fr 1fr; } }
+  .ressources-spec a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 10px 14px; background: #fff; border: 1px solid #e3dccb; border-left: 4px solid #0d9488; border-radius: 10px; color: #0f766e; text-decoration: none; font-weight: 600; }
+  .ressources-spec a:hover { background: #e6f5f3; }
+  .ressources-spec .nb { font-size: .85rem; color: #5b6b6b; font-weight: 600; white-space: nowrap; }
+  .ressources-compte { font-size: .95rem; color: #5b6b6b; margin: 0; }
+  .ressources-spec a:focus { outline: 3px solid #0d9488; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/"><svg viewBox="0 0 40 20" aria-hidden="true"><polyline points="0,11 9,11 12,4 16,17 20,2 24,11 40,11" fill="none" stroke="#0F766E" stroke-width="2.5"/></svg>Salle de Garde</a>
+  <nav class="nav" aria-label="Navigation principale"><a href="/">Accueil</a><a href="/bibliotheque/" aria-current="page">Bibliothèque</a><a href="/contact.html">Contact</a></nav>
+</div></header>
+
+<main class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › Bibliothèque</nav>
+
+<h1>Bibliothèque médicale</h1>
+<p class="lead">Des articles de formation médicale, rédigés pour les étudiants francophones, classés par spécialité. Chaque article indique sa date de publication, sa date de mise à jour et ses références.</p>
+
+<section aria-labelledby="ressources-titre">
+<h2 id="ressources-titre">Ressources gratuites par spécialité</h2>
+<p id="ressources-compte" class="ressources-compte" aria-live="polite">Chargement du catalogue…</p>
+<ul id="ressources-spec" class="ressources-spec"></ul>
+<p><a href="/bibliotheque/ressources/">Voir toutes les ressources gratuites</a> : livres, cours, guides et recommandations, avec liens vers les pages officielles.</p>
+</section>
+
+<script>
+(function () {
+  var SPEC = {
+    anatomie: 'Anatomie', physiologie: 'Physiologie', semiologie: 'Sémiologie médicale',
+    'medecine-interne': 'Médecine interne', cardiologie: 'Cardiologie', nephrologie: 'Néphrologie',
+    pediatrie: 'Pédiatrie', 'gyneco-obstetrique': 'Gynéco-obstétrique', chirurgie: 'Chirurgie',
+    anesthesie: 'Anesthésie-réanimation', urgences: 'Urgences médicales', infectiologie: 'Infectiologie',
+    'sante-publique': 'Santé publique', pharmacologie: 'Pharmacologie'
+  };
+  fetch('/bibliotheque/ressources.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (json) {
+      var data = json.ressources || [];
+      var liste = document.getElementById('ressources-spec');
+      var presentes = Object.keys(SPEC).filter(function (k) {
+        return data.some(function (r) { return r.specialites.indexOf(k) !== -1; });
+      });
+      document.getElementById('ressources-compte').textContent =
+        data.length + ' ressources dans ' + presentes.length + ' spécialités';
+      presentes.forEach(function (k) {
+        var nb = data.filter(function (r) { return r.specialites.indexOf(k) !== -1; }).length;
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '/bibliotheque/ressources/?spec=' + encodeURIComponent(k);
+        var nom = document.createElement('span');
+        nom.textContent = SPEC[k];
+        var compte = document.createElement('span');
+        compte.className = 'nb';
+        compte.textContent = nb + (nb > 1 ? ' ressources' : ' ressource');
+        a.appendChild(nom);
+        a.appendChild(compte);
+        li.appendChild(a);
+        liste.appendChild(li);
+      });
+    })
+    .catch(function () {
+      document.getElementById('ressources-compte').textContent = 'Le catalogue n\'a pas pu être chargé. Réessayez plus tard.';
+    });
+})();
+</script>
+
+<section aria-labelledby="specialites">
+<h2 id="specialites">Articles disponibles</h2>
+<div class="grid">
+  <a class="card" href="/bibliotheque/medecine-interne/fievre-zone-endemie.html">
+    <h3>Médecine interne</h3>
+    <p>Fièvre chez l'adulte en zone d'endémie palustre : démarche initiale.</p>
+  </a>
+  <a class="card" href="/bibliotheque/pediatrie/deshydratation-enfant.html">
+    <h3>Pédiatrie</h3>
+    <p>Déshydratation chez l'enfant : évaluer la gravité.</p>
+  </a>
+  <a class="card" href="/bibliotheque/gyneco-obstetrique/hemorragie-post-partum.html">
+    <h3>Gynéco-obstétrique</h3>
+    <p>Hémorragie du post-partum : démarche initiale.</p>
+  </a>
+  <a class="card" href="/bibliotheque/chirurgie-urgences/douleur-abdominale-aigue.html">
+    <h3>Chirurgie et urgences</h3>
+    <p>Douleur abdominale aiguë : démarche diagnostique initiale.</p>
+  </a>
+  <a class="card" href="/bibliotheque/cardiologie/insuffisance-cardiaque-aigue.html">
+    <h3>Cardiologie</h3>
+    <p>Insuffisance cardiaque aiguë : reconnaître la congestion.</p>
+  </a>
+</div>
+</section>
+
+<section aria-labelledby="prochains">
+<p><a href="/bibliotheque/ressources/">Ressources médicales gratuites</a> : livres, cours et recommandations en libre accès, avec liens vers les originaux.</p>
+
+<h2 id="prochains">Prochaines spécialités</h2>
+<p>Les articles seront ajoutés progressivement, après rédaction puis relecture médicale. Spécialités prévues : pneumologie, infectiologie, urologie, ORL, chirurgie orthopédique.</p>
+</section>
+
+<section class="objectifs" aria-labelledby="methode">
+<h2 id="methode">Notre méthode</h2>
+<ul>
+<li>Chaque article est rédigé pour la formation, avec objectifs pédagogiques, démarche et points à retenir.</li>
+<li>Les références citées sont des ouvrages et recommandations existants ; les éditions précises sont vérifiées lors de la relecture médicale.</li>
+<li>Les articles sont rédigés par l'équipe éditoriale de Salle de Garde et relus par son équipe médicale, selon son processus interne de validation. Les noms individuels ne figurent pas dans les articles.</li>
+<li>Les articles sont mis à jour lorsque les recommandations évoluent.</li>
+</ul>
+</section>
+
+<aside class="avertissement" aria-labelledby="av">
+<h2 id="av">Avertissement</h2>
+<p>Les contenus de la bibliothèque sont pédagogiques. Ils ne remplacent ni un référentiel national, ni l'avis d'un médecin.</p>
+</aside>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <nav aria-label="Pied de page"><a href="/">Accueil</a><a href="/bibliotheque/">Bibliothèque</a><a href="/a-propos.html">À propos</a><a href="/contact.html">Contact</a><a href="/politique-confidentialite.html">Confidentialité</a><a href="/conditions-utilisation.html">Conditions d'utilisation</a></nav>
+  <p>Salle de Garde, plateforme gratuite de formation médicale pour étudiants francophones. Le contenu est pédagogique et ne remplace pas un avis médical.</p>
+</div></footer>
+<script src="/assets/consent.js" defer></script>
+</body>
+</html>
