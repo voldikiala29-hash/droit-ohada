@@ -734,6 +734,13 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
   .ld-top .ld-links{gap:4px;font-size:.75rem}
 }
 @media (prefers-reduced-motion:reduce){.ld-top .ld-links a::after{transition:none}}
+:root{--ld-muted:#4B6669;--ld-tag:#065F46;--ld-badge:#0D5F59}
+:root[data-theme="light"]{--ld-muted:#4B6669;--ld-tag:#065F46;--ld-badge:#0D5F59}
+:root[data-theme="dark"]{--ld-muted:#8AA9AD;--ld-tag:#34D399;--ld-badge:#5EEAD4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ld-muted:#8AA9AD;--ld-tag:#34D399;--ld-badge:#5EEAD4}}
+.ld-lead,.ld-sub,.ld-foot,.kpi span,.ld-top .ld-links a,.ld-card p,.ld-hero p{color:var(--ld-muted)}
+.ld-tag{color:var(--ld-tag)}
+.ld-badge{color:var(--ld-badge)}
 </style>
 </head>
 <body>
@@ -762,6 +769,11 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
     <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 21v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8"/><path d="M3 21h18"/><path d="M4 16.5c1.33 1 2.67 1 4 0s2.67-1 4 0 2.67 1 4 0 2.67-1 4 0"/><path d="M12 11V8"/><path d="M12 2.8c.7 1.1 1.5 1.7 1.5 2.7a1.5 1.5 0 0 1-3 0c0-1 .8-1.6 1.5-2.7z"/></symbol>
     <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12"/><path d="M7 3c0 5 10 5 10 9s-10 4-10 9"/><path d="M17 3c0 5-10 5-10 9s10 4 10 9"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M12 10v6M9 13h6"/></symbol>
+    <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M3 21h18"/><path d="M12 10v5M9.5 12.5h5"/><path d="M10 21v-4h4v4"/></symbol>
+    <symbol id="i-diagnostic" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/><path d="M10 7.5v5M7.5 10h5"/></symbol>
+    <symbol id="i-training" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4"/><path d="M22 9v5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M4 12h3l1.5-2 2 3.5L12 12h2"/></symbol>
   </defs>
 </svg>
 
@@ -813,10 +825,10 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
 
   <section class="ld-stats" aria-label="Chiffres clés">
     <div class="ld-wrap">
-      <div class="kpi"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-stetho"/></svg><b id="ld-n2">302</b><span>cas cliniques</span></div>
-      <div class="kpi"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-target"/></svg><b id="ld-n3">4</b><span>services de garde</span></div>
+      <div class="kpi"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-folder"/></svg><b id="ld-n2">302</b><span>cas cliniques</span></div>
+      <div class="kpi"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-hospital"/></svg><b id="ld-n3">4</b><span>services de garde</span></div>
       <div class="kpi"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-brain"/></svg><b id="ld-n4">6</b><span>compétences évaluées</span></div>
-      <div class="kpi"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-sprout"/></svg><b>0 $</b><span>gratuit pour les étudiants</span></div>
+      <div class="kpi"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-training"/></svg><b>0 $</b><span>gratuit pour les étudiants</span></div>
     </div>
   </section>
 
@@ -835,9 +847,9 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
       <h2 class="ld-h2">Un vrai patient, pas un QCM.</h2>
       <div class="ld-grid4">
         <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-stetho"/></svg></div><h3>Un simulateur réaliste</h3><p>Un vrai patient qui parle avec ses mots, comprend tes fautes et ne te donne jamais le diagnostic.</p></article>
-        <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-brain"/></svg></div><h3>Un apprentissage actif</h3><p>Tu interroges, examines, demandes tes examens, puis conclus. Ton évaluation montre ce que tu as manqué.</p></article>
+        <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-diagnostic"/></svg></div><h3>Un apprentissage actif</h3><p>Tu interroges, examines, demandes tes examens, puis conclus. Ton évaluation montre ce que tu as manqué.</p></article>
         <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></div><h3>Accessible à tous</h3><p>100 % gratuit pour les étudiants, sur téléphone comme sur ordinateur, sans rien installer.</p></article>
-        <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></div><h3>Une médecine africaine</h3><p>Une plateforme pensée pour les étudiants francophones et pour les réalités de la pratique en Afrique.</p></article>
+        <article class="ld-card"><div class="ld-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></div><h3>Une médecine africaine</h3><p>Une plateforme pensée pour les étudiants francophones et pour les réalités de la pratique en Afrique.</p></article>
       </div>
     </div>
   </section>
