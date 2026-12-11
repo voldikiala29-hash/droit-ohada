@@ -303,22 +303,23 @@ textarea{ resize:vertical; min-height:96px; line-height:1.6; }
 .ld-cta .btn{min-height:50px;padding:12px 24px;font-size:1rem}
 /* ===== Hero animé : ligne ECG, hologramme, bouton ===== */
 .ld-hero{position:relative;overflow:hidden;isolation:isolate}
-.ld-ecg{position:absolute;left:0;bottom:-32px;width:100%;height:96px;transform:none;z-index:-1;pointer-events:none;overflow:visible}
+.ld-ecg{position:absolute;left:0;bottom:6px;width:100%;height:120px;transform:none;z-index:-1;pointer-events:none;overflow:visible;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.45) 0%,#000 45%,#000 100%);mask-image:linear-gradient(90deg,rgba(0,0,0,.45) 0%,#000 45%,#000 100%)}
+.ld-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(13,148,136,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,.055) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse at 70% 45%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 45%,#000 0%,transparent 70%)}
 .ld-ecg path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--accent));stroke-dasharray:1;stroke-dashoffset:0;opacity:.35}
 @media (prefers-reduced-motion: no-preference){
-  .ld-ecg path{stroke-dashoffset:1;animation:ecg-pulse 3.2s ease-in-out infinite}
-  .ld-cta .btn:first-child{animation:btn-soft-pulse 2.6s ease-in-out infinite}
+  .ld-ecg path{stroke-dashoffset:1;animation:ecg-pulse 2.4s ease-in-out 2 both}
+  .ld-cta .btn:first-child{animation:btn-soft-pulse 2.6s ease-in-out 3}
 }
-@keyframes ecg-pulse{0%{stroke-dashoffset:1;opacity:.35}45%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-1;opacity:.35}}
+@keyframes ecg-pulse{0%{stroke-dashoffset:1;opacity:.35}45%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.4}}
 @keyframes btn-soft-pulse{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}50%{box-shadow:0 0 0 8px rgba(45,212,191,.18)}}
-.ld-photos{padding:8px 0 40px}
+.ld-photos{padding:24px 0 40px}
 .ld-photos-grid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:16px}
 .ld-photo{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#e6f4f1;border:1px solid var(--border,#d7e3e6)}
-.ld-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.ld-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 30%}
 .ld-photo-main{grid-row:1/3}
-.ld-photo-main img{aspect-ratio:auto;height:100%;min-height:260px}
+.ld-photo-main img{aspect-ratio:auto;height:100%;min-height:260px;object-position:50% 35%}
 .ld-photo figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);color:#0E1E22;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
-@media (max-width:700px){.ld-photos-grid{grid-template-columns:1fr}.ld-photo-main{grid-row:auto}.ld-photo-main img{aspect-ratio:3/2;height:auto;min-height:0}}
+@media (max-width:700px){.ld-ecg{height:120px}.ld-photos-grid{grid-template-columns:1fr 1fr;gap:10px}.ld-photo-main{grid-column:1/3;grid-row:auto}.ld-photo-main img{aspect-ratio:16/10;height:auto;min-height:0}.ld-photo img{aspect-ratio:4/3}.ld-photo figcaption{font-size:12px;left:8px;bottom:8px;padding:3px 8px}}
 .ld-holo{display:flex;justify-content:center;margin-bottom:12px}
 .ld-holo img{width:100%;max-width:360px;height:auto;display:block;will-change:transform;filter:drop-shadow(0 0 18px rgba(45,212,191,.25))}
 /* ===== Entrées au scroll (activées par JS, seulement si pas prefers-reduced-motion) ===== */
@@ -705,7 +706,7 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
     <svg class="ld-ecg" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 70 H300 L325 70 L340 25 L360 115 L378 50 L392 70 H600 L625 70 L640 18 L662 122 L680 52 L694 70 H1000"/></svg>
     <div class="ld-wrap">
       <div>
-        <span class="ld-badge"><span id="ld-count">302</span> CAS CLINIQUES • FRANCOPHONE</span>
+        <span class="ld-badge"><svg class="ecg" viewBox="0 0 40 20" aria-hidden="true" style="width:26px;height:14px;vertical-align:-2px;margin-right:6px"><polyline points="0,11 9,11 12,4 16,17 20,2 24,11 40,11"/></svg><span id="ld-count">302</span> CAS CLINIQUES • FRANCOPHONE</span>
         <h1 class="ld-h1">Deviens le médecin que <span>l'Afrique attend.</span></h1>
         <p class="ld-lead">Salle de Garde est le simulateur de patient virtuel pensé pour les étudiants en médecine francophones. Un vrai patient qui parle avec ses mots, comprend tes fautes, et ne te donne jamais le diagnostic.</p>
         <div class="ld-cta">
@@ -733,13 +734,14 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
   <section class="ld-stats">
     <div class="ld-wrap">
       <div class="kpi"><b id="ld-n2">302</b><span>cas cliniques</span></div>
-      <div class="kpi"><b>4</b><span>services de garde</span></div>
-      <div class="kpi"><b>5</b><span>compétences évaluées</span></div>
+      <div class="kpi"><b id="ld-n3">4</b><span>services de garde</span></div>
+      <div class="kpi"><b id="ld-n4">6</b><span>compétences évaluées</span></div>
       <div class="kpi"><b>0 $</b><span>gratuit pour les étudiants</span></div>
     </div>
   </section>
 
   <section class="ld-photos" aria-label="Consultations en images">
+    <div class="ld-wrap ld-photos-head"><p class="ld-eyebrow">Au chevet du patient</p><h2 class="ld-h2">Examiner, écouter, raisonner.</h2></div>
     <div class="ld-wrap ld-photos-grid">
       <figure class="ld-photo ld-photo-main"><picture><source type="image/webp" srcset="images/accueil/accueil-consultation-auscultation-480.webp 480w, images/accueil/accueil-consultation-auscultation-960.webp 960w" sizes="(max-width:700px) 100vw, 40vw"><img src="images/accueil/accueil-consultation-auscultation-960.webp" width="960" height="640" loading="lazy" decoding="async" alt="Médecin en consultation qui ausculte le thorax d’un patient âgé assis"></picture><figcaption>Auscultation en consultation</figcaption></figure>
       <figure class="ld-photo"><picture><source type="image/webp" srcset="images/accueil/accueil-pediatrie-480.webp 480w, images/accueil/accueil-pediatrie-960.webp 960w" sizes="(max-width:700px) 100vw, 40vw"><img src="images/accueil/accueil-pediatrie-960.webp" width="960" height="669" loading="lazy" decoding="async" alt="Médecin examinant une fillette en consultation pédiatrique"></picture><figcaption>Consultation pédiatrique</figcaption></figure>
@@ -1371,6 +1373,9 @@ var SERVICES=["Au hasard","Médecine interne","Pédiatrie","Gynéco-obstétrique
 var ORIS=["Traitement ambulatoire","Hospitalisation","Soins intensifs / réanimation","Référence vers un niveau supérieur","Bloc opératoire / chirurgie"];
 var STEPS=["Anamnèse","Examen clinique","Paraclinique","Conclusion"];
 var AXES=[["interrogatoire","Interrogatoire"],["examen_clinique","Examen clinique"],["examens_complementaires","Examens complémentaires"],["diagnostic","Diagnostic"],["traitement","Traitement"],["temps","Temps de résolution"]];
+var _ldSvc=document.getElementById("ld-n3"),_ldComp=document.getElementById("ld-n4");
+if(_ldSvc)_ldSvc.textContent=String(SERVICES.filter(function(x){return x!=="Au hasard";}).length);
+if(_ldComp)_ldComp.textContent=String(AXES.length);
 var CHAT_CHIPS=["Depuis quand ?","Où avez-vous mal ?","Avez-vous de la fièvre ?","Avez-vous vomi ?","Quels sont vos antécédents ?","Quels médicaments avez-vous pris ?","Avez-vous des allergies ?"];
 var EXAM_CHIPS=["constantes","état général","hydratation","cœur","poumons","abdomen","neurologique","gynéco-obstétrical","ostéo-articulaire","ORL","ganglions"];
 var KEY="sdg_auto_state_v1", HKEY="sdg_auto_hist_v1";
@@ -2650,8 +2655,9 @@ showLanding();
 
 /* Compteur de cas + démo animée du patient */
 (function(){
-  var n=(window.D&&window.D.length)||302;
-  ["ld-count","ld-n2"].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=n;});
+  var n=(window.D&&window.D.length)||0;
+  var vals={"ld-count":n,"ld-n2":n};
+  Object.keys(vals).forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=vals[id];});
   var box=document.getElementById("ld-chat");
   if(!box||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
   var steps=[].slice.call(box.querySelectorAll(".step"));
@@ -2680,7 +2686,10 @@ showLanding();
     var end=parseInt(b.textContent,10);
     if(isNaN(end)||end<=0)return;
     var start=null,dur=1200;
+    if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){b.textContent=String(end);return;}
     b.textContent="0";
+    /* Filet de sécurité : la valeur réelle est toujours affichée à la fin, même si l'animation est interrompue */
+    setTimeout(function(){b.textContent=String(end);},dur+400);
     function step(ts){
       if(start===null)start=ts;
       var p=Math.min(1,(ts-start)/dur);
