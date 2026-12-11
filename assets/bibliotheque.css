@@ -1,0 +1,88 @@
+/* Salle de Garde — harmonisation de la bibliothèque avec l'accueil.
+   Chargée en dernier : ne modifie ni les contenus, ni les données, ni le fonctionnement. */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #F5F7FA;
+    --surface: #FFFFFF;
+    --fg: #0E1E22;
+    --muted: #4B6669;
+    --line: #D9E5E5;
+    --accent: #0F766E;
+    --accent-soft: #CCF2EE;
+    --bleu: #123047;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bleu: #CFE6EC; }
+}
+:root {
+  --turquoise: #0D9488;
+  --turquoise-fonce: #0F766E;
+  --turquoise-clair: #E6F8F5;
+  --beige: var(--bg);
+  --blanc: var(--surface);
+  --texte: var(--fg);
+  --ligne: var(--line);
+  --radius: 16px;
+}
+
+/* Typographie : titres en bleu profond, graisses et espacements proches de l'accueil */
+h1, h2, h3 { color: var(--bleu); letter-spacing: -0.01em; }
+h1 { font-weight: 800; }
+h2 { font-weight: 700; }
+h3 { font-weight: 700; }
+
+/* Liens : turquoise, focus visible sur tous les contrôles */
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--turquoise); outline-offset: 2px;
+}
+
+/* En-tête et navigation : même logique que l'accueil (lien actif souligné en turquoise) */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.nav { gap: 6px 20px; }
+.nav a {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--muted); font-weight: 500; text-decoration: none;
+}
+.nav a:hover { color: var(--fg); }
+.nav a[aria-current="page"] { color: var(--fg); font-weight: 600; }
+.nav a[aria-current="page"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px;
+  border-radius: 2px; background: var(--turquoise);
+}
+
+/* Cartes et fiches : bordures et ombres sobres, rayons de l'accueil */
+.card, .fiche, .objectifs, .points, .avertissement, .methode, .avert, .vide, .barre, .hero {
+  border-radius: var(--radius);
+}
+.card { box-shadow: 0 1px 2px rgba(18, 48, 71, 0.06); transition: box-shadow 0.2s ease, border-color 0.2s ease; }
+.card:hover, .card:focus-visible { box-shadow: 0 6px 18px rgba(18, 48, 71, 0.08); border-color: var(--turquoise); }
+.fiche { box-shadow: 0 1px 2px rgba(18, 48, 71, 0.06); }
+.hero { box-shadow: 0 1px 2px rgba(18, 48, 71, 0.06); }
+
+/* Champs de recherche et filtres : une colonne sur petit écran, libellés lisibles */
+.barre input, .barre select { border-radius: 10px; border-color: var(--line); }
+.barre input:focus, .barre select:focus { border-color: var(--turquoise); }
+@media (max-width: 479px) {
+  .barre { grid-template-columns: 1fr; }
+}
+
+/* Boutons */
+.btn, .btn-reset { border-radius: 10px; }
+.btn:hover { background: #115E59; }
+
+/* Pied de page : même repère que l'accueil */
+.site-footer { background: var(--surface); color: var(--muted); }
+.site-footer a { color: var(--bleu); }
+
+/* Liste des spécialités (page d'index) : bordures neutres, accent turquoise à gauche */
+.ressources-spec a { border-color: var(--line); border-left-color: var(--turquoise); }
+.ressources-spec a:hover { background: var(--accent-soft-2, #E6F8F5); }
+.ressources-spec .nb, .ressources-compte { color: var(--muted); }
+
+/* Largeur : l'en-tête suit la largeur du contenu (page des ressources, plus large) */
+body:has(.lib) .site-header .wrap { max-width: 1040px; }
+@media (min-width: 640px) {
+  .barre { grid-template-columns: 1.3fr 1fr 1fr 1.3fr; }
+}
