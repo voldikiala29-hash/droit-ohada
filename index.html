@@ -897,21 +897,27 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
     </div>
   </section>
 
-  <section class="ld-sec" id="bibliotheque">
-    <div class="ld-wrap">
-      <p class="ld-eyebrow">Bibliothèque médicale</p>
-      <h2 class="ld-h2">Apprendre avant de t'entraîner</h2>
-      <p class="ld-sub">Des articles de formation, classés par spécialité, avec références, dates de mise à jour et démarche structurée.</p>
-      <div class="ld-grid3">
-        <article class="ld-card"><h3><a href="/bibliotheque/medecine-interne/fievre-zone-endemie.html" style="color:inherit;text-decoration:none">Fièvre en zone d'endémie palustre</a></h3><p>Médecine interne : signes de gravité, interrogatoire, premiers examens.</p></article>
-        <article class="ld-card"><h3><a href="/bibliotheque/pediatrie/deshydratation-enfant.html" style="color:inherit;text-decoration:none">Déshydratation chez l'enfant</a></h3><p>Pédiatrie : signes cliniques et plans A, B et C de l'OMS.</p></article>
-        <article class="ld-card"><h3><a href="/bibliotheque/gyneco-obstetrique/hemorragie-post-partum.html" style="color:inherit;text-decoration:none">Hémorragie du post-partum</a></h3><p>Gynéco-obstétrique : causes, prévention et prise en charge initiale.</p></article>
-        <article class="ld-card"><h3><a href="/bibliotheque/chirurgie-urgences/douleur-abdominale-aigue.html" style="color:inherit;text-decoration:none">Douleur abdominale aiguë</a></h3><p>Chirurgie et urgences : signes d'alarme et démarche diagnostique.</p></article>
-        <article class="ld-card"><h3><a href="/bibliotheque/cardiologie/insuffisance-cardiaque-aigue.html" style="color:inherit;text-decoration:none">Insuffisance cardiaque aiguë</a></h3><p>Cardiologie : reconnaître la congestion et ses causes.</p></article>
+  <section class="ld-library" id="bibliotheque" aria-labelledby="ld-lib-titre">
+    <div class="ld-wrap ld-lib-grid">
+      <div class="ld-lib-copy">
+        <p class="ld-eyebrow">Bibliothèque médicale</p>
+        <h2 class="ld-h2" id="ld-lib-titre">Ta bibliothèque médicale, toujours à portée de main.</h2>
+        <p class="ld-sub ld-lib-lead">Retrouve des ressources médicales sélectionnées pour approfondir tes connaissances, réviser et progresser dans ta formation.</p>
+        <ul class="ld-lib-points">
+          <li><span class="ld-lib-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span>
+            <div><strong>Une sélection de ressources</strong><span id="ld-lib-compte">Livres, cours, guides et recommandations en libre accès, avec le lien vers chaque page officielle.</span></div></li>
+          <li><span class="ld-lib-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-stetho"/></svg></span>
+            <div><strong>Des articles et des ressources par spécialité</strong><span>Articles de formation avec dates de mise à jour et références, classés par spécialité.</span>
+              <span class="ld-lib-chips" id="ld-lib-chips"></span></div></li>
+          <li><span class="ld-lib-ico"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span>
+            <div><strong>Une consultation simple</strong><span>Recherche par mot-clé, filtres par langue, type de document ou spécialité, sur téléphone comme sur ordinateur.</span></div></li>
+        </ul>
+        <a class="btn" href="bibliotheque/">Explorer la bibliothèque →</a>
       </div>
-      <p style="margin-top:18px"><a href="/bibliotheque/" style="color:var(--accent)">Voir toute la bibliothèque →</a></p>
+      <div class="ld-lib-preview" id="ld-lib-preview" aria-label="Aperçu de quelques ressources"></div>
     </div>
   </section>
+
 
   <section class="ld-final">
     <div class="ld-wrap">
@@ -2881,6 +2887,49 @@ showLanding();
   });
   window.addEventListener("appinstalled", function(){ box.style.display="none"; });
   if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
+})();
+</script>
+<script>
+/* Bibliothèque (accueil) : lit le catalogue réel ; sans données, le texte générique reste affiché */
+(function(){
+  var SPEC={anatomie:'Anatomie',physiologie:'Physiologie',semiologie:'Sémiologie médicale',
+    'medecine-interne':'Médecine interne',cardiologie:'Cardiologie',nephrologie:'Néphrologie',
+    pediatrie:'Pédiatrie','gyneco-obstetrique':'Gynéco-obstétrique',chirurgie:'Chirurgie',
+    anesthesie:'Anesthésie-réanimation',urgences:'Urgences médicales',infectiologie:'Infectiologie',
+    'sante-publique':'Santé publique',pharmacologie:'Pharmacologie'};
+  var TYPE={guide:'Guide',livre:'Livre',cours:'Cours',recommandation:'Recommandation'};
+  var LANG={fr:'Français',en:'Anglais'};
+  var compte=document.getElementById('ld-lib-compte'), chips=document.getElementById('ld-lib-chips'), prev=document.getElementById('ld-lib-preview');
+  if(!compte||!chips||!prev||!window.fetch)return;
+  fetch('bibliotheque/ressources.json',{cache:'no-cache'})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+    .then(function(json){
+      var data=json.ressources||[], counts={};
+      data.forEach(function(r){(r.specialites||[]).forEach(function(s){counts[s]=(counts[s]||0)+1;});});
+      var keys=Object.keys(counts).filter(function(k){return SPEC[k];})
+        .sort(function(a,b){return counts[b]-counts[a]||SPEC[a].localeCompare(SPEC[b]);});
+      if(data.length){
+        compte.textContent=data.length+' ressources dans '+keys.length+' spécialités : livres, cours, guides et recommandations.';
+      }
+      keys.slice(0,6).forEach(function(k){
+        var a=document.createElement('a');
+        a.href='bibliotheque/ressources/?spec='+encodeURIComponent(k);
+        a.textContent=SPEC[k];
+        chips.appendChild(a);
+      });
+      data.slice(0,3).forEach(function(r){
+        var a=document.createElement('a');
+        a.className='ld-lib-item';
+        a.href='bibliotheque/ressources/';
+        var t=document.createElement('span');t.className='ld-lib-type';
+        t.textContent=(TYPE[r.type]||r.type||'Ressource')+' · '+(LANG[r.langue]||r.langue||'');
+        var h=document.createElement('h3');h.textContent=r.titre||'';
+        var p=document.createElement('p');p.textContent=r.auteur||'';
+        a.appendChild(t);a.appendChild(h);a.appendChild(p);
+        prev.appendChild(a);
+      });
+    })
+    .catch(function(){ /* aucun nombre ni contenu de remplacement : le texte générique reste */ });
 })();
 </script>
 <script src="/assets/consent.js" defer></script>
