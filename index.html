@@ -175,6 +175,8 @@ textarea{ resize:vertical; min-height:96px; line-height:1.6; }
 .hist .sc{ font:700 0.95rem var(--f-mono); background:var(--surface); border:1px solid var(--line); padding:4px 10px; border-radius:var(--radius-full); }
 
 /* AUTH PRO */
+.auth-back{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:-8px 0 4px -4px;border:0;background:none;color:var(--accent-2);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}
+.auth-back:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 #auth-root{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; background:radial-gradient(1200px 600px at 20% -10%, var(--accent-soft) 0%, transparent 60%), radial-gradient(800px 400px at 90% 10%, var(--surface-3) 0%, transparent 50%), var(--bg); }
 .auth-card{ max-width:440px; width:100%; box-shadow:var(--shadow-lg); border-radius:var(--radius-lg); border:1px solid var(--line-2); }
 .auth-tabs{ display:flex; gap:4px; margin-bottom:16px; background:var(--surface-2); padding:4px; border-radius:var(--radius-full); border:1px solid var(--line-2); }
@@ -931,8 +933,9 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
 
 
 <!-- ECRAN CONNEXION - Template connexion -->
-<div id="auth-root">
+<div id="auth-root" style="display:none">
   <div class="auth-card card">
+    <button type="button" class="auth-back" onclick="showLanding()">← Retour à l'accueil</button>
     <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
       <svg class="ecg" viewBox="0 0 40 20" aria-hidden="true" style="width:34px;height:18px;fill:none;stroke:var(--alert);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><polyline points="0,11 9,11 12,4 16,17 20,2 24,11 40,11"/></svg>
       <div class="auth-title" style="font-size:1.4rem;font-weight:700;letter-spacing:-.02em;font-family:var(--f-display);">Salle de Garde</div>
@@ -1204,9 +1207,9 @@ document.addEventListener("keydown", function(e){
 });
 
 
+// Une seule implémentation d'affichage du formulaire : window.showAuth (script de navigation).
 function showAuth(){
-  document.getElementById("auth-root").style.display="flex";
-  document.getElementById("main-ui").style.display="none";
+  if(typeof window.showAuth==="function") window.showAuth();
 }
 
 // Tabs
@@ -1314,7 +1317,9 @@ onAuthStateChanged(auth, async (user)=>{
   } else {
     // Déconnexion totale : oblige à se connecter, pas d'accès invité
     localStorage.removeItem("sdg_guest_mode");
-    showAuth();
+    // Visiteur non connecté : l'accueil reste affiché. Le formulaire ne s'ouvre que sur action (bouton « Commencer »/« Se connecter ») ou après une déconnexion.
+    if(sessionStorage.getItem("sdg_show_login")==="1"){ sessionStorage.removeItem("sdg_show_login"); showAuth(); }
+    else if(typeof window.showLanding==="function") window.showLanding();
   }
 });
 
@@ -1339,7 +1344,8 @@ window._handleLogoutBulletin = async function(){
     try{
       document.getElementById("profile-overlay")?.classList.remove("open");
       document.getElementById("main-ui").style.display="none";
-      if(typeof window.showLanding==="function") window.showLanding();
+      sessionStorage.setItem("sdg_show_login","1");
+      if(typeof window.showAuth==="function") window.showAuth();
     }catch(e){ console.warn("ui:", e && e.message); }
     setTimeout(()=> location.reload(), 300);
   }else{
@@ -1471,7 +1477,7 @@ document.getElementById('avatar-file-input')?.addEventListener('change', window.
       if(!user && mainUi && mainUi.style.display!=="none" && authRoot && authRoot.style.display==="none"){
         // Pas connecté mais app visible -> force retour login
         mainUi.style.display="none";
-        authRoot.style.display="flex";
+        if(typeof window.showAuth==="function") window.showAuth();
       }
     }catch(e){}
   }, 500);
