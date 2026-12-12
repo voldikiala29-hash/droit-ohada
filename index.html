@@ -74,6 +74,7 @@ body{ margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 var(--f-bod
 @media (prefers-color-scheme: dark){ .top{ background:rgba(17,30,34,0.85); } }
 .bar{ max-width:840px; width:100%; margin-inline:auto; display:flex; align-items:center; justify-content:space-between; gap:16px; }
 .brand{ display:flex; align-items:center; gap:10px; font:700 1.15rem var(--f-display); letter-spacing:-0.02em; }
+.brand-logo{ width:32px; height:32px; flex:none; display:block; border-radius:9px; }
 .brand .logo-icon{ width:36px; height:36px; background:var(--fg); color:var(--bg); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; }
 .ecg{ width:32px; height:18px; fill:none; stroke:var(--accent); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 nav{ display:flex; gap:6px; background:var(--surface-2); padding:4px; border-radius:var(--radius-full); border:1px solid var(--line-2); }
@@ -253,7 +254,7 @@ textarea{ resize:vertical; min-height:96px; line-height:1.6; }
 .pt-avatar.f{ background:#FCE7F3; color:#BE185D; }
 .pt-avatar.kid{ background:#FEF3C7; color:#B45309; }
 .pt-avatar-icon{ font-size:28px; }
-.pt-avatar.pt-scene-box{ width:84px; height:84px; border-radius:18px; overflow:hidden; padding:0; font-size:0; }
+.pt-avatar.pt-scene-box{ width:100px; height:100px; border-radius:18px; overflow:hidden; padding:0; font-size:0; }
 .pt-scene{ width:100%; height:100%; display:block; }
 .pt-scene .body{ animation:pt-breath 3.6s ease-in-out infinite; }
 .pt-scene .eye{ transform-box:fill-box; transform-origin:center; animation:pt-blink 4.8s infinite; }
@@ -303,14 +304,18 @@ textarea{ resize:vertical; min-height:96px; line-height:1.6; }
 .ld-cta .btn{min-height:50px;padding:12px 24px;font-size:1rem}
 /* ===== Hero animé : ligne ECG, hologramme, bouton ===== */
 .ld-hero{position:relative;overflow:hidden;isolation:isolate}
-.ld-ecg{position:absolute;left:0;bottom:6px;width:100%;height:120px;transform:none;z-index:-1;pointer-events:none;overflow:visible;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.45) 0%,#000 45%,#000 100%);mask-image:linear-gradient(90deg,rgba(0,0,0,.45) 0%,#000 45%,#000 100%)}
+.ld-ecg{position:absolute;left:0;top:50%;width:100%;height:140px;transform:translateY(-50%);z-index:-1;pointer-events:none;overflow:visible}
 .ld-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(13,148,136,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,.055) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse at 70% 45%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 45%,#000 0%,transparent 70%)}
 .ld-ecg path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--accent));stroke-dasharray:1;stroke-dashoffset:0;opacity:.35}
 @media (prefers-reduced-motion: no-preference){
-  .ld-ecg path{stroke-dashoffset:1;animation:ecg-pulse 2.4s ease-in-out 2 both}
+  .ld-ecg path{stroke-dashoffset:1;animation:ecg-pulse 3.2s ease-in-out infinite}
+  .ecg-paused .ld-ecg path{animation-play-state:paused}
   .ld-cta .btn:first-child{animation:btn-soft-pulse 2.6s ease-in-out 3}
 }
-@keyframes ecg-pulse{0%{stroke-dashoffset:1;opacity:.35}45%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.4}}
+@keyframes ecg-pulse{0%{stroke-dashoffset:1;opacity:.35}45%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-1;opacity:.35}}
+.ld-ecg-toggle{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:0 4px;border:0;background:none;color:var(--muted);font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ld-ecg-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion: reduce){ .ld-ecg-toggle{display:none} }
 @keyframes btn-soft-pulse{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}50%{box-shadow:0 0 0 8px rgba(45,212,191,.18)}}
 .ld-photos{padding:24px 0 40px}
 .ld-photos-grid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:16px}
@@ -328,8 +333,7 @@ textarea{ resize:vertical; min-height:96px; line-height:1.6; }
 .ld-hero-photo{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:5/4;border:1px solid var(--line-2);box-shadow:var(--shadow-sm);background:#e6f4f1}
 .ld-hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .ld-hero .ld-sim{position:relative;margin:-56px 0 0 -40px;width:min(440px,calc(100% + 40px))}
-.ld-ecg-band{position:relative;height:0;z-index:1;pointer-events:none}
-.ld-ecg-band .ld-ecg{top:-64px;bottom:auto;height:120px}
+.ld-ecg-band{position:absolute;inset:0;pointer-events:none}
 .ld-stats{margin-top:56px}
 .kpi-ico,.kpi .ico-svg{display:block;margin:0 auto 6px;width:24px;height:24px;color:var(--accent)}
 .ld-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
@@ -421,7 +425,7 @@ html.ld-anim #landing-root .ld-card.is-in,html.ld-anim #landing-root .kpi.is-in{
   #app ol li button{ font-size:12px; padding:8px 6px; }
   #app .small, #app .muted{ font-size:13px; }
   #app .stack{ gap:10px; }
-  .pt-avatar.pt-scene-box{ width:72px; height:72px; }
+  .pt-avatar.pt-scene-box{ width:80px; height:80px; }
   .pt-scene-cap{ font-size:12px; max-width:96px; }
 }
 @media (max-width:820px){
@@ -562,7 +566,6 @@ a.btn{ text-decoration:none; }
 .ld-final .ld-h2{ color:var(--fg); }
 .ld-final .btn{ background:var(--accent); color:var(--accent-fg); }
 .ld-final .btn:hover{ background:var(--accent-2); }
-.ld-hero{ background:radial-gradient(900px 480px at 10% -10%,rgba(45,212,191,.14) 0%,transparent 60%),radial-gradient(700px 380px at 100% 0%,rgba(45,212,191,.06) 0%,transparent 55%); }
 .ld-sec.alt{ background:var(--card); }
 .ld-chat{ background:var(--bg); }
 .ld-badge{ color:var(--accent); }
@@ -621,9 +624,6 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
 /* Textes secondaires plus contrastés (WCAG AA sur fond clair) */
 .bubble.d .who{ color:rgba(255,255,255,.85); }
 .etab-count{ color:var(--accent); }
-
-/* Landing : halo teal très léger sur fond clair */
-.ld-hero{ background:radial-gradient(900px 480px at 10% -10%, rgba(13,148,136,.10) 0%, transparent 60%), radial-gradient(700px 380px at 100% 0%, rgba(13,148,136,.05) 0%, transparent 55%); }
 
 /* Bouton principal : contraste AA (blanc sur #0F766E = 5,47:1) */
 .btn{ background:var(--accent); color:var(--accent-fg); }
@@ -812,7 +812,7 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
   <header class="ld-top">
     <div class="ld-wrap">
       <div class="brand">
-        <svg class="ecg" viewBox="0 0 40 20" aria-hidden="true"><polyline points="0,11 9,11 12,4 16,17 20,2 24,11 40,11"/></svg>
+        <img class="brand-logo" src="logo.png" width="32" height="32" alt="" decoding="async">
         <span>Salle de Garde</span>
       </div>
       <nav class="ld-links" aria-label="Navigation principale"><a href="#top">Accueil</a><a href="#features">Fonctionnalités</a><a href="bibliotheque/">Bibliothèque</a><a href="#how">Comment ça marche</a><a href="a-propos.html">À propos</a></nav>
@@ -830,6 +830,7 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
           <button class="btn" type="button" onclick="showAuth()">Commencer gratuitement →</button>
           <a class="btn ghost" href="#how">Voir comment ça marche</a>
         </div>
+        <button class="ld-ecg-toggle" type="button" aria-pressed="false" onclick="(function(b){var p=document.documentElement.classList.toggle('ecg-paused');b.setAttribute('aria-pressed',p?'true':'false');b.textContent=p?'Reprendre l’ECG':'Mettre l’ECG en pause';})(this)">Mettre l’ECG en pause</button>
         <div class="ld-install" id="ld-install" style="display:none">
           <button class="btn ghost" type="button" id="btn-install"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-download"/></svg> Installer l'application sur mon appareil</button>
           <p class="small muted" id="ld-install-ios" style="display:none;margin-top:8px">Sur iPhone : touche Partager (□↑) puis « Sur l'écran d'accueil ».</p>
@@ -849,9 +850,8 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
         </div>
       </div>
     </div>
+    <div class="ld-ecg-band" aria-hidden="true"><svg class="ld-ecg" viewBox="0 0 1000 140" preserveAspectRatio="none"><path pathLength="1" d="M0 70 H300 L325 70 L340 25 L360 115 L378 50 L392 70 H600 L625 70 L640 18 L662 122 L680 52 L694 70 H1000"/></svg></div>
   </section>
-
-  <div class="ld-ecg-band" aria-hidden="true"><svg class="ld-ecg" viewBox="0 0 1000 140" preserveAspectRatio="none"><path pathLength="1" d="M0 70 H300 L325 70 L340 25 L360 115 L378 50 L392 70 H600 L625 70 L640 18 L662 122 L680 52 L694 70 H1000"/></svg></div>
 
   <section class="ld-stats" aria-label="Chiffres clés">
     <div class="ld-wrap">
@@ -972,7 +972,7 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
 <header class="top">
   <div class="bar">
     <div class="brand">
-      <svg class="ecg" viewBox="0 0 40 20" aria-hidden="true"><polyline points="0,11 9,11 12,4 16,17 20,2 24,11 40,11"/></svg>
+      <img class="brand-logo" src="logo.png" width="32" height="32" alt="" decoding="async">
       <span>Salle de Garde</span>
     </div>
     <nav aria-label="Navigation">
@@ -2266,12 +2266,12 @@ function ptRender(box, sc, kid, sex){
     var src = document.createElement("source");
     src.type = "image/"+f;
     src.srcset = [320,640,960].map(function(w){ return PT_PHOTO_DIR+base+"-"+w+"."+f+" "+w+"w"; }).join(", ");
-    src.sizes = "(max-width:560px) 72px, 84px";
+    src.sizes = "(max-width:560px) 80px, 100px";
     pic.appendChild(src);
   });
   var img = document.createElement("img");
   img.alt = "Patient fictif : " + sc.caption;
-  img.width = 84; img.height = 84;
+  img.width = 100; img.height = 100;
   img.loading = "lazy"; img.decoding = "async";
   img.src = PT_PHOTO_DIR+base+"-640.webp";
   img.onerror = function(){ fallback(); };
@@ -2292,7 +2292,9 @@ function ageLabel(a){
 function patientCard(){
   var d=DB[S.did],p=S.pt;
   var isKid = !!p.kid;
-  var sexe = p.sexe || (p.s==='F'?'F':'M');
+  // p.sexe vaut « Féminin » / « Masculin » (mkPatient) : on en tire un code F/M pour la photo et les accords
+  var sexe = (p.s==='F' || /^f/i.test(String(p.sexe||''))) ? 'F' : 'M';
+  var sexeLabel = p.sexe || (sexe==='F' ? 'Féminin' : 'Masculin');
   var avatarClass = isKid ? 'kid' : (sexe==='F' ? 'f' : 'm');
   var ageText = p.age || '';
   var prenomText = p.prenom || (isKid ? 'Enfant' : (sexe==='F' ? 'Patiente' : 'Patient'));
@@ -2308,7 +2310,7 @@ function patientCard(){
   var infoEl = h("div",{class:"pt-info"},
     h("div",{class:"label"}, isKid ? "Enfant reçu avec sa mère" : (sexe==='F' ? "Patiente reçue" : "Patient reçu")),
     h("div",{class:"pt-main"},
-      h("div",{class:"name"}, [prenomText, sexe].filter(Boolean).join(" · ")),
+      h("div",{class:"name"}, [prenomText, sexeLabel].filter(Boolean).join(" · ")),
       h("span",{class:"pt-badge-age"}, badgeIco("cake"), " "+ageLabel(ageText))
     ),
     h("div",{class:"muted"}, communeText),
