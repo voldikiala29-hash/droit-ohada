@@ -698,6 +698,13 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
 </style>
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1260174502002838" crossorigin="anonymous"></script>
+<script>
+/* Publicité AdSense (Auto ads) : publicités non personnalisées, formats de page (vignette, ancrage) activés.
+   Aucune unité intégrée codée en dur : les annonces intégrées sont gérées dans le compte AdSense, hors de la zone sdg-no-inpage. */
+window.adsbygoogle = window.adsbygoogle || [];
+window.adsbygoogle.requestNonPersonalizedAds = 1;
+window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_page_level_ads: true });
+</script>
 <style>
 /* Surcharges mobiles de la refonte accueil (fin de feuille pour primer sur les règles antérieures) */
 @media (max-width:700px){
@@ -982,12 +989,12 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
 </header>
 
 <!-- PUBLICITÉ (haut) : colle ici le code fourni par ta régie, puis supprime l'attribut hidden. -->
-<aside class="pub" id="pub-haut" aria-label="Publicité" hidden></aside>
+<aside class="pub sdg-no-inpage" id="pub-haut" aria-label="Publicité" hidden></aside>
 
-<main id="app" class="wrap"></main>
+<main id="app" class="wrap sdg-no-inpage"></main>
 
 <!-- PUBLICITÉ (bas) : même principe que ci-dessus. -->
-<aside class="pub" id="pub-bas" aria-label="Publicité" hidden></aside>
+<aside class="pub sdg-no-inpage" id="pub-bas" aria-label="Publicité" hidden></aside>
 
 
 </div>
@@ -2435,13 +2442,11 @@ function caseView(){
   return root;
 }
 function nextStage(){S.stage=Math.min(3,S.stage+1);S.maxStage=Math.max(S.maxStage,S.stage);save(KEY,S);render();window.scrollTo(0,0);}
-// Passage à l'étape suivante : une séquence publicitaire peut précéder l'action (sans fournisseur, exécution immédiate)
-function runAfterAd(fn){ if(window.SDGAds){ window.SDGAds.run(fn); } else { fn(); } }
 function prevStage(){S.stage=Math.max(0,S.stage-1);save(KEY,S);render();window.scrollTo(0,0);}
 function navRow(next){
   return h("div",{class:"row between"},
     S.stage>0?h("button",{class:"btn ghost",type:"button",disabled:busy,onclick:prevStage},"← Retour"):h("span"),
-    next?h("button",{class:"btn ghost",type:"button",disabled:busy,onclick:function(){runAfterAd(nextStage);}},next+" →"):null);
+    next?h("button",{class:"btn ghost",type:"button",disabled:busy,onclick:nextStage},next+" →"):null);
 }
 function composer(id,key,placeholder,label,onSend,chips){
   var ta=h("textarea",{id:id,rows:"3",placeholder:placeholder,disabled:busy,
@@ -2943,6 +2948,6 @@ showLanding();
     .catch(function(){ /* aucun nombre ni contenu de remplacement : le texte générique reste */ });
 })();
 </script>
-<script src="assets/sdg-ads.js" defer></script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>
