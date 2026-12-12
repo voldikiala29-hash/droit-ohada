@@ -308,11 +308,11 @@ textarea{ resize:vertical; min-height:96px; line-height:1.6; }
 .ld-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(13,148,136,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,.055) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse at 70% 45%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 45%,#000 0%,transparent 70%)}
 .ld-ecg path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--accent));stroke-dasharray:1;stroke-dashoffset:0;opacity:.35}
 @media (prefers-reduced-motion: no-preference){
-  .ld-ecg path{stroke-dashoffset:1;animation:ecg-pulse 3.2s ease-in-out infinite}
+  .ld-ecg path{stroke-dashoffset:1;animation:ecg-pulse 3.2s linear infinite}
   .ecg-paused .ld-ecg path{animation-play-state:paused}
   .ld-cta .btn:first-child{animation:btn-soft-pulse 2.6s ease-in-out 3}
 }
-@keyframes ecg-pulse{0%{stroke-dashoffset:1;opacity:.35}45%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-1;opacity:.35}}
+@keyframes ecg-pulse{0%{stroke-dashoffset:1;opacity:.35}50%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-1;opacity:.35}}
 .ld-ecg-toggle{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:0 4px;border:0;background:none;color:var(--muted);font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .ld-ecg-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion: reduce){ .ld-ecg-toggle{display:none} }
