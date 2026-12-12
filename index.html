@@ -309,13 +309,9 @@ textarea{ resize:vertical; min-height:96px; line-height:1.6; }
 .ld-ecg path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--accent));stroke-dasharray:1;stroke-dashoffset:0;opacity:.35}
 @media (prefers-reduced-motion: no-preference){
   .ld-ecg path{stroke-dashoffset:1;animation:ecg-pulse 3.2s linear infinite}
-  .ecg-paused .ld-ecg path{animation-play-state:paused}
   .ld-cta .btn:first-child{animation:btn-soft-pulse 2.6s ease-in-out 3}
 }
 @keyframes ecg-pulse{0%{stroke-dashoffset:1;opacity:.35}50%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-1;opacity:.35}}
-.ld-ecg-toggle{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:0 4px;border:0;background:none;color:var(--muted);font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.ld-ecg-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-@media (prefers-reduced-motion: reduce){ .ld-ecg-toggle{display:none} }
 @keyframes btn-soft-pulse{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}50%{box-shadow:0 0 0 8px rgba(45,212,191,.18)}}
 .ld-photos{padding:24px 0 40px}
 .ld-photos-grid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:16px}
@@ -830,7 +826,6 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
           <button class="btn" type="button" onclick="showAuth()">Commencer gratuitement →</button>
           <a class="btn ghost" href="#how">Voir comment ça marche</a>
         </div>
-        <button class="ld-ecg-toggle" type="button" aria-pressed="false" onclick="(function(b){var p=document.documentElement.classList.toggle('ecg-paused');b.setAttribute('aria-pressed',p?'true':'false');b.textContent=p?'Reprendre l’ECG':'Mettre l’ECG en pause';})(this)">Mettre l’ECG en pause</button>
         <div class="ld-install" id="ld-install" style="display:none">
           <button class="btn ghost" type="button" id="btn-install"><svg class="ico-svg" aria-hidden="true" focusable="false"><use href="#i-download"/></svg> Installer l'application sur mon appareil</button>
           <p class="small muted" id="ld-install-ios" style="display:none;margin-top:8px">Sur iPhone : touche Partager (□↑) puis « Sur l'écran d'accueil ».</p>
