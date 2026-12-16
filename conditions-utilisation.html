@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F6F8F9; --surface:#FFFFFF; --surface-2:#F1F5F5; --surface-3:#E8EFEE;
@@ -23,8 +23,8 @@
   --shadow-md:0 4px 12px rgba(15,30,34,0.07), 0 1px 4px rgba(15,30,34,0.05);
   --shadow-lg:0 12px 32px rgba(15,30,34,0.10), 0 4px 12px rgba(15,30,34,0.06);
   --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-full:999px;
-  --f-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
-  --f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-display:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -45,7 +45,7 @@
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
-.top{position:sticky;top:0;z-index:20;background:rgba(17,30,34,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 20px;height:64px;display:flex;align-items:center;}
+.top{position:sticky;top:0;z-index:20;background:rgba(17,30,34,0.85);border-bottom:1px solid var(--line);padding:0 20px;height:64px;display:flex;align-items:center;}
 .bar{max-width:840px;width:100%;margin-inline:auto;display:flex;align-items:center;gap:16px;}
 .brand{display:flex;align-items:center;gap:10px;font:700 1.15rem var(--f-display);letter-spacing:-0.02em;text-decoration:none;color:var(--fg);}
 .wrap{max-width:840px;margin-inline:auto;padding:28px 20px 48px;}

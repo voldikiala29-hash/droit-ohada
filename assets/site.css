@@ -56,7 +56,7 @@ h2 { font-size: clamp(1.25rem, 3.5vw, 1.5rem); margin: 32px 0 10px; line-height:
 h3 { font-size: 1.1rem; margin: 22px 0 8px; }
 .lead { font-size: 1.08rem; color: var(--fg); }
 .meta { font-size: 0.88rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 20px; }
-.badge { display: inline-block; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.badge { display: inline-block; font-size: 0.78rem; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
 .badge.pending { background: var(--warn-bg); color: #8A5A00; }
 
 /* Blocs */
