@@ -373,6 +373,7 @@ html.ld-anim #landing-root .ld-card.is-in,html.ld-anim #landing-root .kpi.is-in{
 .ld-chat.anim .step{display:none}.ld-chat.anim .step.show{display:block;animation:pop .3s ease-out both}.ld-chat.anim .step.typing.show{display:flex}
 .ld-tags{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px 18px}
 .ld-tag{background:var(--ok-soft);color:var(--ok);border-radius:var(--radius-sm);padding:4px 12px;font:600 .76rem var(--f-body)}
+.ld-tag .ld-tick{width:14px;height:14px;margin-right:5px;vertical-align:-2px}
 .ld-stats{padding:0 0 8px}
 .ld-stats .ld-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .ld-sec{padding:72px 0;scroll-margin-top:64px}
@@ -535,7 +536,7 @@ input::placeholder,textarea::placeholder{ color:var(--muted-2); }
 .etab{ flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); color:var(--muted); border:1px solid var(--line); border-radius:var(--radius-sm); padding:7px 12px; min-height:44px; font:500 .82rem var(--f-body); cursor:pointer; transition:all .2s ease; white-space:nowrap; }
 .etab:hover:not(:disabled){ border-color:var(--accent); color:var(--fg); }
 .etab.done{ background:var(--accent-soft); border-color:var(--accent); color:var(--accent-2); }
-.etab.done::before{ content:"✓"; font-weight:700; }
+.etab.done::before{ content:""; display:inline-block; width:14px; height:14px; margin-right:6px; vertical-align:-2px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l4 4 8-8'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l4 4 8-8'/%3E%3C/svg%3E") center/contain no-repeat; }
 .etab:disabled{ opacity:.5; cursor:default; }
 .etab-count{ font:600 .8rem var(--f-body); color:var(--accent); }
 
@@ -841,7 +842,7 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
             <div class="bubble p typing step"><span class="dots"><i></i><i></i><i></i></span><small>Patient écrit…</small></div>
             <div class="bubble p step"><span class="who">Patient</span>Depuis 4 jours, avec des frissons le soir. Pas d'antécédent particulier.</div>
           </div>
-          <div class="ld-tags"><span class="ld-tag">✓ Tolère les fautes</span><span class="ld-tag">✓ Comprend les fautes</span><span class="ld-tag">✓ Jamais de diagnostic</span></div>
+          <div class="ld-tags"><span class="ld-tag"><svg class="ico-svg ld-tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Tolère les fautes</span><span class="ld-tag"><svg class="ico-svg ld-tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Comprend les fautes</span><span class="ld-tag"><svg class="ico-svg ld-tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Jamais de diagnostic</span></div>
         </div>
       </div>
     </div>
@@ -1365,7 +1366,7 @@ window._copyUid = async function(){
   const btn=document.getElementById("btn-copy-uid");
   try{
     await navigator.clipboard.writeText(t);
-    if(btn){ btn.textContent="Copié ✓"; setTimeout(function(){ btn.textContent="Copier"; },1500); }
+    if(btn){ btn.textContent="Copié"; setTimeout(function(){ btn.textContent="Copier"; },1500); }
   }catch(e){
     if(btn){ btn.textContent="Non copié"; setTimeout(function(){ btn.textContent="Copier"; },1500); }
   }

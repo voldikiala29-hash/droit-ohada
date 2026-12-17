@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="description" content="Salle de Garde — simulateur de patient virtuel pour étudiants en médecine francophones.">
 <title>Salle de Garde — Dossier du projet</title>
 <meta name="robots" content="noindex, nofollow">
@@ -113,7 +114,7 @@ footer{border-top:1px solid var(--border);padding:28px 0 38px;color:var(--muted)
 .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .footer-links{display:flex;gap:18px;flex-wrap:wrap}
 footer a{color:var(--muted)}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 @keyframes ecg-pulse{0%{stroke-dashoffset:1}55%,100%{stroke-dashoffset:0}}
 @keyframes soft-pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 25%,transparent)}50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 0%,transparent)}}
@@ -300,7 +301,7 @@ footer a{color:var(--muted)}
   countEls.forEach(animateCount);
   barEls.forEach(bar=>{bar.style.setProperty("--bar-width",(Number(bar.dataset.value)/103*100)+"%");bar.style.width=(Number(bar.dataset.value)/103*100)+"%"});
  }else if("IntersectionObserver"in window){
-  const io=new IntersectionObserver(entries=>{
+  const io=new IntersectionObserver(entries=>{ ioFired=true;
    entries.forEach(entry=>{if(entry.isIntersecting&&!observed.has(entry.target)){observed.add(entry.target);reveal(entry.target);io.unobserve(entry.target)}});
   },{threshold:.15});
   revealEls.forEach(el=>io.observe(el));
@@ -312,6 +313,13 @@ footer a{color:var(--muted)}
   revealEls.forEach(reveal);countEls.forEach(animateCount);
   barEls.forEach(bar=>bar.style.width=(Number(bar.dataset.value)/103*100)+"%");
  }
+ /* Filet de sécurité : le contenu ne reste jamais invisible.
+    Sans observateur, tout apparaît après 3 s ; avec observateur, seuls les blocs déjà passés ou visibles sont révélés. */
+ let ioFired=false;
+ setTimeout(function(){revealEls.forEach(function(el){
+  if(el.classList.contains("visible"))return;
+  if(!ioFired||el.getBoundingClientRect().top<window.innerHeight)reveal(el);
+ })},3000);
  let ticking=false;
  window.addEventListener("scroll",function(){
   if(reduceMotion||ticking)return;ticking=true;
