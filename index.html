@@ -799,7 +799,7 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #main-ui{ --couloir-tint:10,21,24; --couloir-top:.94; --couloir-mid:.90; --couloir-low:.86; } }
 /* Téléphone : un seul arrière-plan continu derrière toute la page (pas de bloc photo séparé).
    Même photo, adaptée au format étroit : scène entière au centre et fond étendu flouté (images/fond-apres-connexion-mobile.webp). */
-@media (max-width:700px){
+@media (orientation:portrait){
   #main-ui{ --couloir-top:.74; --couloir-mid:.66; --couloir-low:.60; }
   #main-ui::after{ display:none; }
   #main-ui::before{
