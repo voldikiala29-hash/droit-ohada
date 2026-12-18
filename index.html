@@ -809,6 +809,13 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
     background-position:0 0, center;
   }
 }
+@media (orientation:portrait) and (min-width:600px){
+  #main-ui{ --couloir-top:.74; --couloir-mid:.42; --couloir-low:.22; }
+  #main-ui::before{
+    background-image:linear-gradient(180deg, rgba(var(--couloir-tint),var(--couloir-top)) 0%, rgba(var(--couloir-tint),var(--couloir-mid)) 50%, rgba(var(--couloir-tint),var(--couloir-low)) 100%), url("images/fond-apres-connexion-mobile-large.webp");
+    background-position:0 0, center bottom;
+  }
+}
 </style>
 </head>
 <body>
