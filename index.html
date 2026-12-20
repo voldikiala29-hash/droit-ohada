@@ -2484,10 +2484,9 @@ function chatPanel(){
   if(pending==="chat")log.append(h("div",{class:"bubble p typing"},h("span",{class:"who"},d.who),h("span",{class:"dots"},h("i"),h("i"),h("i"))));
   return h("section",{class:"card"},
     h("h2",null,"Interrogatoire"),
-    h("p",{class:"small muted"},"Écris tes questions librement, comme en consultation. Le patient repère les mots-clés (fièvre, toux, depuis quand, médicaments, antécédents…) et répond en conséquence. Pose une ou deux questions à la fois."),
+    h("p",{class:"small muted"},"Pose tes questions au patient comme en consultation"),
     log,
-    h("p",{class:"small muted"},"Exemple : « Depuis quand les symptômes ont-ils commencé ? »"),
-    composer("chat-in","chat","Pose ta question au patient…","Ta question",sendChat),
+    composer("chat-in","chat","Ex : Depuis quand les symptômes ont-ils commencé ?","Ta question",sendChat),
     navRow("Examen clinique"));
 }
 async function sendChat(){
