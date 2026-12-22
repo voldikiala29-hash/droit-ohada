@@ -817,6 +817,27 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
   }
 }
 </style>
+<style id="design-maquette-simulateur">
+/* Prototype « maquette simulateur » (bureau) : mise en page seulement. Aucune logique, aucune donnée modifiée. */
+@media (min-width: 1100px){
+  #app:has(.stack > .card.pt){ max-width:1180px; }
+  .stack:has(> .card.pt){ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:20px; align-items:start; }
+  .stack:has(> .card.pt) > ol.steps{ grid-column:1 / -1; grid-row:1; }
+  /* La photo du patient devient l'arrière-plan de toute la zone de consultation */
+  .stack:has(> .card.pt) > .card.pt{ grid-column:1; grid-row:2 / 4; position:relative; min-height:720px; padding:0; border-radius:20px; overflow:hidden; display:block; background:#0f172a; }
+  .card.pt .pt-avatar-wrap{ position:absolute; inset:0; width:auto; z-index:0; }
+  .card.pt .pt-avatar.pt-scene-box{ position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; border-radius:0; }
+  .card.pt .pt-scene-cap{ display:none; }
+  .card.pt .pt-photo img{ object-position:50% 6%; }
+  .card.pt .pt-info{ position:absolute; left:20px; bottom:20px; z-index:1; background:rgba(255,255,255,.94); border-radius:14px; padding:14px 18px; max-width:340px; }
+  /* Panneaux au-dessus de la photo, à droite */
+  .stack:has(> .card.pt) > section.card:has(> .chat){ grid-column:2; grid-row:2; align-self:start; position:relative; z-index:2; padding:0 22px 22px; overflow:hidden; }
+  .stack:has(> .card.pt) > section.card:has(> .chat)::before{ content:"Consultation Médicale · En ligne"; display:block; margin:0 -22px 14px; padding:14px 22px; background:#0d9488; color:#fff; font-weight:700; }
+  .stack:has(> .card.pt) > .card:not(.pt):not(:has(> .chat)):not(.kpi5){ grid-column:2; grid-row:3; position:relative; z-index:2; align-self:end; }
+  .stack:has(> .card.pt) > .case-bar{ grid-column:1; grid-row:2; align-self:start; justify-self:start; z-index:3; margin:14px; }
+  .stack:has(> .card.pt) > .kpi5{ grid-column:1 / -1; grid-row:5; }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2299,20 +2320,32 @@ function ptSvg(sc,kid,sex){
 
 // Photos des patients fictifs (img/patients/). Clé = scène-sexe, valeur = nom de base du fichier.
 // neutre-M : image en cours de régénération -> absent du tableau, donc repli SVG.
-var PT_PHOTOS={
-  "enfant":"enfant",
-  "ventre-F":"ventre-F","ventre-M":"ventre-M",
-  "plaie-F":"plaie-F","plaie-M":"plaie-M",
-  "tete-F":"tete-F","tete-M":"tete-M",
-  "poitrine-F":"poitrine-F","poitrine-M":"poitrine-M",
-  "neutre-F":"neutre-F"
+// Photos retenues (prototype) : une sélection par scène et par sexe, dans img/patients-new/.
+// Choix déterministe par patient (prénom + âge + scène), donc stable d'un affichage à l'autre.
+var PT_POOL={
+  "enfant":["enfant-a","enfant-b","enfant-c","enfant-d","enfant-e","enfant-f","enfant-g","enfant-h"],
+  "ventre-F":["F-ventre-a"],
+  "ventre-M":["M-ventre-b"],
+  "plaie-F":["F-plaie-a"],
+  "plaie-M":["M-plaie-a"],
+  "tete-F":["F-tete-a"],
+  "tete-M":["M-tete-a"],
+  "poitrine-F":["F-poitrine-a","F-poitrine-c","F-poitrine-d","F-poitrine-e"],
+  "poitrine-M":["M-poitrine-a","M-poitrine-b","M-poitrine-c","M-poitrine-d","M-poitrine-e"],
+  "neutre-F":["F-neutre-b","F-neutre-c","F-neutre-d","F-neutre-e","F-neutre-f","F-neutre-g","F-neutre-h","F-neutre-i"],
+  "neutre-M":["M-neutre-a","M-neutre-b","M-neutre-c","M-neutre-d"]
 };
-var PT_PHOTO_DIR="img/patients/";
+var PT_PHOTO_DIR="img/patients-new/";
+function ptPick(list, seed){
+  var n=0; for(var i=0;i<seed.length;i++){ n=(n*31+seed.charCodeAt(i))>>>0; }
+  return list[n % list.length];
+}
 // Affiche la photo (AVIF puis WebP) ; repli automatique sur l'illustration SVG
 // si l'image est absente, si le chargement échoue ou si l'appareil est hors ligne.
-function ptRender(box, sc, kid, sex){
+function ptRender(box, sc, kid, sex, seed){
   var key = kid ? "enfant" : (sc.scene + "-" + (sex==="F" ? "F" : "M"));
-  var base = PT_PHOTOS[key];
+  var list = PT_POOL[key];
+  var base = list ? ptPick(list, String(seed||key)) : null;
   var fallback = function(){ box.innerHTML = ptSvg(sc, kid, sex); };
   if(!base || (typeof navigator!=="undefined" && navigator.onLine===false)){ fallback(); return; }
   var pic = document.createElement("picture");
@@ -2357,7 +2390,7 @@ function patientCard(){
   // Avatar element
   var sc = ptCategory(d,p);
   var avBox = h("div",{class:"pt-avatar pt-scene-box "+avatarClass});
-  ptRender(avBox, sc, isKid, sexe);
+  ptRender(avBox, sc, isKid, sexe, (p.prenom||"")+"|"+(p.age||"")+"|"+sc.scene);
   var avatarEl = h("div",{class:"pt-avatar-wrap"}, avBox, h("div",{class:"pt-scene-cap"}, sc.caption));
   
   // Info element
