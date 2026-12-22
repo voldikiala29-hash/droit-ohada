@@ -2332,7 +2332,7 @@ var PT_POOL={
   "tete-M":["M-tete-a"],
   "poitrine-F":["F-poitrine-a","F-poitrine-c","F-poitrine-d","F-poitrine-e"],
   "poitrine-M":["M-poitrine-a","M-poitrine-b","M-poitrine-c","M-poitrine-d","M-poitrine-e"],
-  "neutre-F":["F-neutre-b","F-neutre-c","F-neutre-d","F-neutre-e","F-neutre-f","F-neutre-g","F-neutre-h","F-neutre-i"],
+  "neutre-F":["F-neutre-b","F-neutre-c","F-neutre-d","F-neutre-f","F-neutre-g","F-neutre-i"],
   "neutre-M":["M-neutre-a","M-neutre-b","M-neutre-c","M-neutre-d"]
 };
 var PT_PHOTO_DIR="img/patients-new/";
@@ -2342,11 +2342,38 @@ function ptPick(list, seed){
 }
 // Affiche la photo (AVIF puis WebP) ; repli automatique sur l'illustration SVG
 // si l'image est absente, si le chargement échoue ou si l'appareil est hors ligne.
-function ptRender(box, sc, kid, sex, seed){
-  var key = kid ? "enfant" : (sc.scene + "-" + (sex==="F" ? "F" : "M"));
-  var list = PT_POOL[key];
-  var base = list ? ptPick(list, String(seed||key)) : null;
-  var fallback = function(){ box.innerHTML = ptSvg(sc, kid, sex); };
+/* Âge en années (« 1 an », « 18 mois », « 45 ans ») ; NaN si inconnu. */
+function ptAgeYears(a){
+  var m=String(a||"").toLowerCase().match(/(\d+)\s*(mois|ans?)/);
+  if(!m) return NaN;
+  return m[2]==="mois" ? (+m[1])/12 : +m[1];
+}
+/* Photos de patients âgés (50 ans et plus), par scène et sexe : elles sont proposées en priorité à partir de 50 ans. */
+var PT_SENIOR={"neutre-F":["F-neutre-d","F-neutre-f"],"neutre-M":["M-neutre-b","M-neutre-c"],"poitrine-M":["M-poitrine-b","M-poitrine-c","M-poitrine-d"]};
+/* Choisit la photo selon l'âge du patient, pas seulement selon le sexe :
+   - moins de 3 ans : pas de photo fiable dans la bibliothèque → illustration SVG ;
+   - 3 à 11 ans : photos d'enfants ;
+   - 12 à 17 ans : pas de photo adaptée → illustration SVG ;
+   - 18 à 49 ans : photos d'adultes hors photos de personnes âgées ;
+   - 50 ans et plus : photos de personnes âgées si disponibles. */
+function ptChoose(scene, kid, sex, age, seed){
+  var n=ptAgeYears(age), k=scene+"-"+(sex==="F"?"F":"M"), list, key=k;
+  if(isNaN(n)){ key = kid ? "enfant" : k; list = PT_POOL[key]; }
+  else if(n<3) return null;
+  else if(n<12){ key="enfant"; list = PT_POOL.enfant; }
+  else if(n<18) return null;
+  else if(n>=50){ list = PT_SENIOR[k] || PT_POOL[k]; }
+  else {
+    var senior = PT_SENIOR[k] || [];
+    list = (PT_POOL[k]||[]).filter(function(b){ return senior.indexOf(b)<0; });
+  }
+  if(!list || !list.length) return null;
+  return ptPick(list, String(seed||key));
+}
+function ptRender(box, sc, kid, sex, seed, age){
+  var base = ptChoose(sc.scene, kid, sex, age, seed);
+  var svgKid = kid || ptAgeYears(age) < 18;
+  var fallback = function(){ box.innerHTML = ptSvg(sc, svgKid, sex); };
   if(!base || (typeof navigator!=="undefined" && navigator.onLine===false)){ fallback(); return; }
   var pic = document.createElement("picture");
   ["avif","webp"].forEach(function(f){
@@ -2390,7 +2417,7 @@ function patientCard(){
   // Avatar element
   var sc = ptCategory(d,p);
   var avBox = h("div",{class:"pt-avatar pt-scene-box "+avatarClass});
-  ptRender(avBox, sc, isKid, sexe, (p.prenom||"")+"|"+(p.age||"")+"|"+sc.scene);
+  ptRender(avBox, sc, isKid, sexe, (p.prenom||"")+"|"+(p.age||"")+"|"+sc.scene, p.age);
   var avatarEl = h("div",{class:"pt-avatar-wrap"}, avBox, h("div",{class:"pt-scene-cap"}, sc.caption));
   
   // Info element
