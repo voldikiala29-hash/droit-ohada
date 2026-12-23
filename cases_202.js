@@ -2092,7 +2092,7 @@ var D=[
  rev:["Prise en charge","Surveillance"]
 },
 {id:"deshydratation_severe_nourrisson",svc:"Pédiatrie",name:"Déshydratation sévère nourrisson",
- pt:{s:"M",age:[20,50],pro:["cultivateur","commerçant","enseignant"]},who:"Patient",
+ pt:{s:"M",age:"10 mois",pro:["cultivateur","commerçant","enseignant"],kid:true},who:"Patient",
  plainte:"Mon bébé de 10 mois a la diarrhée depuis 3 jours, il ne tète plus et ne fait plus pipi.",
  hist:[
   ["motif","Motif principal - Déshydratation sévère nourrisson",/depuis quand|debut|quand|combien/,"Mon bébé de 10 mois a la diarrhée depuis 3 jours, il ne tète plus et ne fait plus pipi. Depuis quelques jours.",1],
@@ -2344,7 +2344,7 @@ var D=[
  rev:["Prise en charge","Surveillance"]
 },
 {id:"meningite_neonatale",svc:"Pédiatrie",name:"Méningite néonatale",
- pt:{s:"M",age:[20,50],pro:["cultivateur","commerçant","enseignant"]},who:"Patient",
+ pt:{s:"M",age:"12 jours",pro:["cultivateur","commerçant","enseignant"],kid:true},who:"Patient",
  plainte:"Bébé de 12 jours qui ne tète plus, fièvre et bombement de la fontanelle.",
  hist:[
   ["motif","Motif principal - Méningite néonatale",/depuis quand|debut|quand|combien/,"Bébé de 12 jours qui ne tète plus, fièvre et bombement de la fontanelle. Depuis quelques jours.",1],
@@ -2380,7 +2380,7 @@ var D=[
  rev:["Prise en charge","Surveillance"]
 },
 {id:"ictere_neonatal",svc:"Pédiatrie",name:"Ictère néonatal pathologique",
- pt:{s:"M",age:[20,50],pro:["cultivateur","commerçant","enseignant"]},who:"Patient",
+ pt:{s:"M",age:"3 jours",pro:["cultivateur","commerçant","enseignant"],kid:true},who:"Patient",
  plainte:"Bébé de 3 jours très jaune, ne tète pas bien, selles décolorées.",
  hist:[
   ["motif","Motif principal - Ictère néonatal pathologique",/depuis quand|debut|quand|combien/,"Bébé de 3 jours très jaune, ne tète pas bien, selles décolorées. Depuis quelques jours.",1],
@@ -3100,7 +3100,7 @@ var D=[
  rev:["Prise en charge","Surveillance"]
 },
 {id:"brulure_grave_enfant",svc:"Chirurgie pédiatrique",name:"Brûlure étendue enfant",
- pt:{s:"M",age:[20,50],pro:["cultivateur","commerçant","enseignant"]},who:"Patient",
+ pt:{s:"M",age:"4 ans",pro:["cultivateur","commerçant","enseignant"],kid:true},who:"Patient",
  plainte:"Enfant renversé marmite d'eau chaude, brûlures poitrine et bras.",
  hist:[
   ["motif","Motif principal - Brûlure étendue enfant",/depuis quand|debut|quand|combien/,"Enfant renversé marmite d'eau chaude, brûlures poitrine et bras. Depuis quelques jours.",1],
@@ -3172,7 +3172,7 @@ var D=[
  rev:["Prise en charge","Surveillance"]
 },
 {id:"occlusion_neonatale",svc:"Chirurgie pédiatrique",name:"Occlusion néonatale sur atrésie",
- pt:{s:"M",age:[20,50],pro:["cultivateur","commerçant","enseignant"]},who:"Patient",
+ pt:{s:"M",age:"1 jour",pro:["cultivateur","commerçant","enseignant"],kid:true},who:"Patient",
  plainte:"Nouveau-né de 1 jour qui vomit vert et n'a pas fait de selles.",
  hist:[
   ["motif","Motif principal - Occlusion néonatale sur atrésie",/depuis quand|debut|quand|combien/,"Nouveau-né de 1 jour qui vomit vert et n'a pas fait de selles. Depuis quelques jours.",1],
@@ -3208,7 +3208,7 @@ var D=[
  rev:["Prise en charge","Surveillance"]
 },
 {id:"imperforation_anale",svc:"Chirurgie pédiatrique",name:"Imperforation anale",
- pt:{s:"M",age:[20,50],pro:["cultivateur","commerçant","enseignant"]},who:"Patient",
+ pt:{s:"M",age:"2 jours",pro:["cultivateur","commerçant","enseignant"],kid:true},who:"Patient",
  plainte:"Nouveau-né qui n'a pas fait de selles et n'a pas d'anus visible.",
  hist:[
   ["motif","Motif principal - Imperforation anale",/depuis quand|debut|quand|combien/,"Nouveau-né qui n'a pas fait de selles et n'a pas d'anus visible. Depuis quelques jours.",1],
