@@ -2335,6 +2335,9 @@ var PT_POOL={
   "neutre-F":["F-neutre-b","F-neutre-c","F-neutre-d","F-neutre-f","F-neutre-g","F-neutre-i"],
   "neutre-M":["M-neutre-a","M-neutre-b","M-neutre-c","M-neutre-d"]
 };
+/* Photos propres à chaque cas (dossier img/cas/), indexées par identifiant de cas. */
+var PT_CASE_DIR="img/cas/";
+var PT_CASE=["acidocetose", "adenite_tuberculeuse", "amibiase_hepatique", "appendicite", "asthme_aigu_grave", "asthme_enfant", "avc_sylvien", "avortement_septique", "bpco_exacerbation", "brulure_etendue", "brulure_grave_enfant", "cardiopathie_civ", "cellulite_periorbitaire", "cholecystite", "cholera_grave", "cirrhose_asc", "colique_nephretique", "conv_febrile", "cvo_drepano", "dengue_hemorragique", "deshydratation_severe_nourrisson", "diarrhee_enf", "dysenterie_shigella", "dystocie_epaule", "eclampsie", "embolie_pulmonaire", "endocardite_infectieuse", "fracture_col_femur", "fracture_ouverte", "geu_rompue", "gn_poststrepto", "hdh_ulcere", "hematome_extradural", "hernie_etranglee", "hernie_ombilicale_etranglee", "hpp_atonie", "hta_maligne", "hypoglycemie", "ic_oap", "ictere_neonatal", "imperforation_anale", "infarctus_myocarde", "infection_postpartum", "invagination_intestinale", "ira_fonctionnelle", "irc_descompensee", "leptospirose", "luxation_epaule", "mas_kwashi", "mastite_abces", "menace_accouchement", "meningite_bact", "meningite_neonatale", "meningite_tuberculeuse", "mole_hydatiforme", "occlusion_bride", "occlusion_neonatale", "palu_adulte", "palu_enfant", "palu_femme_enceinte", "pancreatite", "perforation_typhique", "peritonite_appendiculaire", "pleuresie_purulente", "pneumocystose", "pneumonie_enf", "pneumonie_lobaire", "pneumothorax_spontane", "pneumothorax_suffocant", "praevia", "procidence_cordon", "prééclampsie", "pyelo_grossesse", "rage_humaine", "retention_placentaire", "rougeole_comp", "rupture_kyste_ovarien", "rupture_uterine", "schistosomiase_urinaire", "sepsis_neonatal", "syndrome_nephrotique", "tb_pulm", "tetanos_adulte", "tetanos_neonatal", "torsion_annexe", "torsion_testiculaire", "traumatisme_crane", "typhoide", "volvulus_sigmoid", "xerophtalmie"];
 var PT_PHOTO_DIR="img/patients-new/";
 function ptPick(list, seed){
   var n=0; for(var i=0;i<seed.length;i++){ n=(n*31+seed.charCodeAt(i))>>>0; }
@@ -2370,8 +2373,10 @@ function ptChoose(scene, kid, sex, age, seed){
   if(!list || !list.length) return null;
   return ptPick(list, String(seed||key));
 }
-function ptRender(box, sc, kid, sex, seed, age){
-  var base = ptChoose(sc.scene, kid, sex, age, seed);
+function ptRender(box, sc, kid, sex, seed, age, caseId){
+  var own = caseId && PT_CASE.indexOf(caseId)>=0;
+  var base = own ? caseId : ptChoose(sc.scene, kid, sex, age, seed);
+  var dir = own ? PT_CASE_DIR : PT_PHOTO_DIR;
   var svgKid = kid || ptAgeYears(age) < 18;
   var fallback = function(){ box.innerHTML = ptSvg(sc, svgKid, sex); };
   if(!base || (typeof navigator!=="undefined" && navigator.onLine===false)){ fallback(); return; }
@@ -2379,7 +2384,7 @@ function ptRender(box, sc, kid, sex, seed, age){
   ["avif","webp"].forEach(function(f){
     var src = document.createElement("source");
     src.type = "image/"+f;
-    src.srcset = [320,640,960].map(function(w){ return PT_PHOTO_DIR+base+"-"+w+"."+f+" "+w+"w"; }).join(", ");
+    src.srcset = [320,640,960].map(function(w){ return dir+base+"-"+w+"."+f+" "+w+"w"; }).join(", ");
     src.sizes = "(max-width:560px) 80px, 100px";
     pic.appendChild(src);
   });
@@ -2387,7 +2392,7 @@ function ptRender(box, sc, kid, sex, seed, age){
   img.alt = "Patient fictif : " + sc.caption;
   img.width = 100; img.height = 100;
   img.loading = "lazy"; img.decoding = "async";
-  img.src = PT_PHOTO_DIR+base+"-640.webp";
+  img.src = dir+base+"-640.webp";
   img.onerror = function(){ fallback(); };
   pic.appendChild(img);
   var wrap = document.createElement("div");
@@ -2417,7 +2422,7 @@ function patientCard(){
   // Avatar element
   var sc = ptCategory(d,p);
   var avBox = h("div",{class:"pt-avatar pt-scene-box "+avatarClass});
-  ptRender(avBox, sc, isKid, sexe, (p.prenom||"")+"|"+(p.age||"")+"|"+sc.scene, p.age);
+  ptRender(avBox, sc, isKid, sexe, (p.prenom||"")+"|"+(p.age||"")+"|"+sc.scene, p.age, d.id);
   var avatarEl = h("div",{class:"pt-avatar-wrap"}, avBox, h("div",{class:"pt-scene-cap"}, sc.caption));
   
   // Info element
