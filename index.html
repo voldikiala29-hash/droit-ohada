@@ -837,6 +837,16 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
   .stack:has(> .card.pt) > .case-bar{ grid-column:1; grid-row:2; align-self:start; justify-self:start; z-index:3; margin:14px; }
   .stack:has(> .card.pt) > .kpi5{ grid-column:1 / -1; grid-row:5; }
 }
+/* Téléphone et tablette : la photo du patient devient l'arrière-plan de tout l'écran de cas, visage visible en haut */
+@media (max-width: 1099px){
+  .stack:has(> .card.pt) > .card.pt{ position:static; padding:0; background:none; border:0; box-shadow:none; overflow:visible; min-height:58vh; display:flex; flex-direction:column; justify-content:flex-end; }
+  .card.pt .pt-avatar-wrap{ position:fixed; inset:0; width:auto; z-index:-1; }
+  .card.pt .pt-avatar.pt-scene-box{ position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; border-radius:0; }
+  .card.pt .pt-avatar-wrap::after{ content:""; position:absolute; inset:0; background:linear-gradient(rgba(255,255,255,0) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,.80) 78%, rgba(255,255,255,.94) 100%); pointer-events:none; }
+  .card.pt .pt-scene-cap{ display:none; }
+  .card.pt .pt-photo img{ object-position:30% 12%; }
+  .card.pt .pt-info{ position:relative; left:auto; right:auto; top:auto; bottom:auto; max-width:none; flex:none; align-self:flex-start; width:auto; margin:0 0 12px; background:rgba(255,255,255,.94); border-radius:14px; padding:12px 14px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+}
 </style>
 </head>
 <body>
