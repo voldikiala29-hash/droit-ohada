@@ -2381,7 +2381,8 @@ function ptRender(box, sc, kid, sex, seed, age, caseId){
   var fallback = function(){ box.innerHTML = ptSvg(sc, svgKid, sex); };
   if(!base || (typeof navigator!=="undefined" && navigator.onLine===false)){ fallback(); return; }
   var pic = document.createElement("picture");
-  ["avif","webp"].forEach(function(f){
+  /* Photos de cas : WebP seul (pas de variante AVIF) ; photos du pool : AVIF puis WebP. */
+  ((own) ? ["webp"] : ["avif","webp"]).forEach(function(f){
     var src = document.createElement("source");
     src.type = "image/"+f;
     src.srcset = [320,640,960].map(function(w){ return dir+base+"-"+w+"."+f+" "+w+"w"; }).join(", ");
