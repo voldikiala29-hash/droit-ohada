@@ -819,7 +819,7 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
 </style>
 <style id="design-maquette-simulateur">
 /* Prototype « maquette simulateur » (bureau) : mise en page seulement. Aucune logique, aucune donnée modifiée. */
-@media (min-width: 1100px){
+@media (min-width: 900px){
   #app:has(.stack > .card.pt){ max-width:1180px; }
   .stack:has(> .card.pt){ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:20px; align-items:start; }
   .stack:has(> .card.pt) > ol.steps{ grid-column:1 / -1; grid-row:1; }
@@ -838,7 +838,7 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
   .stack:has(> .card.pt) > .kpi5{ grid-column:1 / -1; grid-row:5; }
 }
 /* Téléphone et tablette : la photo du patient reste une carte, plus grande, visage bien cadré ; la carte d'identité se place en bas à gauche */
-@media (max-width: 1099px){
+@media (max-width: 899px){
   .stack:has(> .card.pt) > .card.pt{ position:relative; padding:0; background:#0f172a; border:0; border-radius:18px; overflow:hidden; min-height:380px; display:block; }
   .card.pt .pt-avatar-wrap{ position:absolute; inset:0; width:auto; z-index:0; }
   .card.pt .pt-avatar.pt-scene-box{ position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; border-radius:0; }
