@@ -634,7 +634,7 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
   #main-ui header.top nav{
     position:fixed; left:0; right:0; bottom:0; z-index:40;
     margin:0; padding:6px 10px calc(8px + env(safe-area-inset-bottom));
-    background:var(--glass); border:0; border-top:1px solid var(--line);
+    background:#fff; border:0; border-top:1px solid var(--line);
     border-radius:0; display:flex; justify-content:space-around; gap:6px;
      
     box-shadow:0 -6px 20px rgba(16,42,67,.06);
@@ -848,6 +848,8 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
   /* Écran de cas sur téléphone : onglets masqués, l'interrogatoire suit immédiatement la photo, « Quitter le cas » passe en bas */
   .stack:has(> .card.pt) > ol.steps{ display:none; }
   .stack:has(> .card.pt) > .case-bar{ order:99; justify-content:center; margin:12px 0 4px; }
+  /* La barre du bas est opaque : on réserve la place pour que rien ne reste caché dessous */
+  .stack:has(> .card.pt){ padding-bottom:96px; }
 }
 </style>
 </head>
