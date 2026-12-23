@@ -845,6 +845,9 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
   .card.pt .pt-scene-cap{ display:none; }
   .card.pt .pt-photo img{ object-position:50% 15%; }
   .card.pt .pt-info{ position:absolute; left:10px; bottom:10px; right:auto; top:auto; z-index:1; max-width:70%; background:rgba(255,255,255,.94); border-radius:12px; padding:10px 12px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  /* Écran de cas sur téléphone : onglets masqués, l'interrogatoire suit immédiatement la photo, « Quitter le cas » passe en bas */
+  .stack:has(> .card.pt) > ol.steps{ display:none; }
+  .stack:has(> .card.pt) > .case-bar{ order:99; justify-content:center; margin:12px 0 4px; }
 }
 </style>
 </head>
