@@ -634,7 +634,7 @@ body{ font:15px/1.6 var(--f-body); letter-spacing:-.005em; }
   #main-ui header.top nav{
     position:fixed; left:0; right:0; bottom:0; z-index:40;
     margin:0; padding:6px 10px calc(8px + env(safe-area-inset-bottom));
-    background:var(--glass); border:0; border-top:1px solid var(--line);
+    background:#fff; border:0; border-top:1px solid var(--line);
     border-radius:0; display:flex; justify-content:space-around; gap:6px;
      
     box-shadow:0 -6px 20px rgba(16,42,67,.06);
@@ -836,6 +836,20 @@ window.adsbygoogle.push({ google_ad_client: "ca-pub-1260174502002838", enable_pa
   .stack:has(> .card.pt) > .card:not(.pt):not(:has(> .chat)):not(.kpi5){ grid-column:2; grid-row:3; position:relative; z-index:2; align-self:end; }
   .stack:has(> .card.pt) > .case-bar{ grid-column:1; grid-row:2; align-self:start; justify-self:start; z-index:3; margin:14px; }
   .stack:has(> .card.pt) > .kpi5{ grid-column:1 / -1; grid-row:5; }
+}
+/* Téléphone et tablette : la photo du patient reste une carte, plus grande, visage bien cadré ; la carte d'identité se place en bas à gauche */
+@media (max-width: 1099px){
+  .stack:has(> .card.pt) > .card.pt{ position:relative; padding:0; background:#0f172a; border:0; border-radius:18px; overflow:hidden; min-height:380px; display:block; }
+  .card.pt .pt-avatar-wrap{ position:absolute; inset:0; width:auto; z-index:0; }
+  .card.pt .pt-avatar.pt-scene-box{ position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; border-radius:0; }
+  .card.pt .pt-scene-cap{ display:none; }
+  .card.pt .pt-photo img{ object-position:50% 15%; }
+  .card.pt .pt-info{ position:absolute; left:10px; bottom:10px; right:auto; top:auto; z-index:1; max-width:70%; background:rgba(255,255,255,.94); border-radius:12px; padding:10px 12px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  /* Écran de cas sur téléphone : onglets masqués, l'interrogatoire suit immédiatement la photo, « Quitter le cas » passe en bas */
+  .stack:has(> .card.pt) > ol.steps{ display:none; }
+  .stack:has(> .card.pt) > .case-bar{ order:99; justify-content:center; margin:12px 0 4px; }
+  /* La barre du bas est opaque : on réserve la place pour que rien ne reste caché dessous */
+  .stack:has(> .card.pt){ padding-bottom:96px; }
 }
 </style>
 </head>
